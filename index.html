@@ -1,0 +1,858 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>La Escapada Local</title>
+<meta name="description" content="Fiestas, costumbres y rarezas de cada sitio, con fechas aunque aún no sean oficiales. Busca por fechas y lugar para planear tu escapada con tiempo.">
+<meta property="og:title" content="La Escapada Local">
+<meta property="og:description" content="Qué se celebra y qué ver en cada sitio, con fechas aunque aún no sean oficiales.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232647D6'/%3E%3Cpath d='M9 22l7-13 7 13' fill='none' stroke='%23FFC53D' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&amp;family=Figtree:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+/* Concepto: la web como un billete de viaje. El buscador es la taquilla (dónde + cuándo),
+   cada resultado es una ficha con su sello oficial pegado como un sello de correos,
+   y la forma de la fecha dice cuánta certeza hay (día exacto, «más o menos», siempre). */
+:root{
+  color-scheme:light;
+  --bg:#F1F2EE; --panel:#FFFFFF; --panel-2:#F6F7F4; --ink:#172033; --muted:#566074;
+  --line:#D8DCE2; --line-2:#AEB6C3;
+  --accent:#2647D6; --accent-ink:#FFFFFF; --accent-soft:#E4E9FF;
+  --sol:#FFC53D; --sol-ink:#3A2A00;
+  --ok:#12794A; --ok-soft:#DDF3E7; --warn:#835400; --warn-soft:#FFF0CC;
+  --st-fiti:#A8323F; --st-fitn:#2647D6; --st-fita:#6D4BB8; --st-unesco:#0B7383; --st-verde:#3B7526; --st-otro:#5A6375;
+  --sombra:0 1px 0 rgba(23,32,51,.04),0 10px 26px -18px rgba(23,32,51,.45);
+  --f-display:'Big Shoulders Display','Arial Narrow','Helvetica Neue',sans-serif;
+  --f-body:'Figtree',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --f-mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0D1220; --panel:#151C2D; --panel-2:#1B2338; --ink:#E7EBF4; --muted:#9BA6BB;
+    --line:#29334C; --line-2:#435071;
+    --accent:#8299FF; --accent-ink:#0D1220; --accent-soft:#1E2850;
+    --sol:#FFC53D; --sol-ink:#2A1E00;
+    --ok:#5BD597; --ok-soft:#163A29; --warn:#F2B95A; --warn-soft:#3A2D12;
+    --st-fiti:#F0808C; --st-fitn:#8299FF; --st-fita:#B9A0F2; --st-unesco:#5FC9D8; --st-verde:#8BCB6E; --st-otro:#A9B3C6;
+    --sombra:none; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0D1220; --panel:#151C2D; --panel-2:#1B2338; --ink:#E7EBF4; --muted:#9BA6BB;
+  --line:#29334C; --line-2:#435071;
+  --accent:#8299FF; --accent-ink:#0D1220; --accent-soft:#1E2850;
+  --sol:#FFC53D; --sol-ink:#2A1E00;
+  --ok:#5BD597; --ok-soft:#163A29; --warn:#F2B95A; --warn-soft:#3A2D12;
+  --st-fiti:#F0808C; --st-fitn:#8299FF; --st-fita:#B9A0F2; --st-unesco:#5FC9D8; --st-verde:#8BCB6E; --st-otro:#A9B3C6;
+  --sombra:none; color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;padding-inline:16px;padding-block:calc(env(safe-area-inset-top,0px) + 18px) calc(env(safe-area-inset-bottom,0px) + 48px)}
+.wrap{max-width:1080px;margin-inline:auto}
+h1,h2,h3,p{margin:0}
+button,input,select{font:inherit;color:inherit}
+a{color:var(--accent)}
+:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px}
+
+/* ---- cabecera ---- */
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px}
+.marca{display:flex;flex-direction:column;gap:2px}
+.marca .pre{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.marca h1{font-family:var(--f-display);font-weight:900;font-size:clamp(44px,11vw,84px);line-height:.86;letter-spacing:.005em;text-transform:uppercase}
+.marca h1 span{color:var(--accent)}
+.lema{max-width:34ch;color:var(--muted);font-size:15px;text-wrap:balance}
+.tabs{display:flex;gap:4px;margin-top:18px;border-bottom:2px solid var(--ink)}
+.tab{border:0;background:transparent;padding:9px 14px 8px;font-weight:700;font-size:15px;border-radius:9px 9px 0 0;cursor:pointer;color:var(--muted);min-height:44px}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+.tab:hover:not([aria-selected="true"]){color:var(--ink);background:var(--panel-2)}
+
+/* ---- taquilla (buscador) ---- */
+.taquilla{margin-top:18px;background:var(--panel);border:1.5px solid var(--ink);border-radius:16px;box-shadow:var(--sombra);position:relative}
+.taquilla::before,.taquilla::after{content:"";position:absolute;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:var(--bg);border:1.5px solid var(--ink)}
+.taquilla::before{left:-10px;clip-path:inset(0 0 0 50%)}
+.taquilla::after{right:-10px;clip-path:inset(0 50% 0 0)}
+.campos{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr) auto;align-items:stretch}
+.campo{position:relative;padding:12px 16px 12px;min-width:0;display:flex;flex-direction:column;gap:2px}
+.campo+.campo{border-left:1.5px dashed var(--line-2)}
+.campo label{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.campo input{width:100%;border:0;background:transparent;padding:4px 0;font-size:17px;font-weight:600;min-height:34px}
+.campo input::placeholder{color:var(--muted);font-weight:500}
+.campo input:focus{outline:none}
+.campo:focus-within{background:var(--panel-2)}
+.campo .x{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:var(--panel-2);border-radius:50%;width:28px;height:28px;cursor:pointer;color:var(--muted);font-size:16px;line-height:1}
+.campo.donde input{padding-right:30px}
+.ir{border:0;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:16px;padding:0 26px;border-radius:0 14px 14px 0;cursor:pointer;min-height:56px}
+.ir:hover{filter:brightness(1.08)}
+.solo-lugar .campos{grid-template-columns:minmax(0,1fr) auto}
+@media (max-width:760px){
+  .campos{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .campo.donde{grid-column:1/-1}
+  .campo+.campo{border-left:0}
+  .campo.desde,.campo.hasta{border-top:1.5px dashed var(--line-2)}
+  .campo.hasta{border-left:1.5px dashed var(--line-2)}
+  .ir{grid-column:1/-1;border-radius:0 0 14px 14px}
+  .taquilla::before,.taquilla::after{top:72px}
+  .solo-lugar .campos{grid-template-columns:minmax(0,1fr)}
+  .taquilla.solo-lugar::before,.taquilla.solo-lugar::after{top:50%}
+}
+.sugs{position:absolute;left:8px;right:8px;top:calc(100% + 4px);z-index:30;background:var(--panel);border:1.5px solid var(--ink);border-radius:12px;box-shadow:0 18px 40px -20px rgba(0,0,0,.45);max-height:320px;overflow:auto;padding:4px}
+.sug{display:flex;justify-content:space-between;align-items:baseline;gap:12px;width:100%;text-align:left;border:0;background:transparent;padding:9px 10px;border-radius:8px;cursor:pointer}
+.sug[aria-selected="true"],.sug:hover{background:var(--accent-soft)}
+.sug b{font-weight:700}
+.sug small{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.sug .n{font-family:var(--f-mono);font-size:12px;color:var(--muted);flex:none}
+.atajos{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{border:1.5px solid var(--line-2);background:var(--panel);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600;cursor:pointer;min-height:34px;white-space:nowrap}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+
+/* ---- filtros ---- */
+.filtros{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:14px}
+.filtros .g{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.filtros .lbl{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:2px}
+details.mas{margin-top:10px}
+details.mas summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--accent);list-style:none;display:inline-flex;gap:6px;align-items:center;min-height:32px}
+details.mas summary::-webkit-details-marker{display:none}
+details.mas summary::before{content:"+";font-family:var(--f-mono)}
+details.mas[open] summary::before{content:"–"}
+
+/* ---- resultados ---- */
+.resumen{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;align-items:baseline;margin-top:22px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.resumen h2{font-family:var(--f-display);font-weight:800;font-size:clamp(28px,6vw,40px);line-height:1;text-transform:uppercase;text-wrap:balance}
+.resumen .cuenta{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.orden{display:flex;gap:4px;align-items:center;font-size:13px;color:var(--muted)}
+.orden button{border:1px solid var(--line-2);background:var(--panel);border-radius:8px;padding:3px 10px;cursor:pointer;font-size:13px;min-height:30px}
+.orden button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:10px}
+.ficha{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 14px;text-align:left;width:100%;background:var(--panel);border:1.5px solid var(--line-2);border-radius:12px;padding:12px 14px;cursor:pointer;box-shadow:var(--sombra);color:var(--ink)}
+.ficha:hover{border-color:var(--ink)}
+.ficha.seguro{border-color:var(--ink)}
+.ficha.puede{border-style:dashed}
+.ficha .fecha{text-align:center;line-height:1.05;align-self:start;padding-top:2px}
+.ficha .fecha b{display:block;font-family:var(--f-display);font-weight:800;font-size:30px}
+.ficha .fecha b.largo{font-size:22px}
+.ficha .fecha span{font-family:var(--f-mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.ficha.puede .fecha b{color:var(--accent)}
+.ficha .cuerpo{min-width:0}
+.ficha h5{margin:0;font-size:16.5px;line-height:1.25;font-weight:700;overflow-wrap:anywhere}
+.ficha .donde{font-size:14px;color:var(--muted)}
+.ficha .cuando{font-family:var(--f-mono);font-size:12.5px;color:var(--accent);margin-top:1px}
+.ficha .pie{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:700;white-space:nowrap}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;border:1.5px solid currentColor}
+.pill.confirmada{background:var(--ok-soft);color:var(--ok)}
+.pill.confirmada::before{background:currentColor}
+.pill.prevista,.pill.provisional{background:var(--warn-soft);color:var(--warn)}
+.pill.siempre{background:var(--panel-2);color:var(--muted)}
+.pill.siempre::before{border-radius:2px}
+/* sello de correos */
+.sello{display:inline-flex;align-items:center;font-size:11px;font-weight:800;letter-spacing:.02em;text-transform:uppercase;color:var(--c,var(--st-otro));padding:2px 7px;border:1.5px dashed var(--c,var(--st-otro));border-radius:3px;background:color-mix(in srgb,var(--c,var(--st-otro)) 9%,var(--panel));white-space:nowrap;line-height:1.4}
+.sello[data-s="fiti"]{--c:var(--st-fiti)} .sello[data-s="fitn"]{--c:var(--st-fitn)} .sello[data-s="fita"]{--c:var(--st-fita)}
+.sello[data-s^="unesco"],.sello[data-s="biosfera"],.sello[data-s="geoparque"]{--c:var(--st-unesco)}
+.sello[data-s^="parque"]{--c:var(--st-verde)}
+.chip.sello-f[aria-pressed="true"]{background:var(--c,var(--ink));border-color:var(--c,var(--ink));color:var(--panel)}
+.chip.sello-f{border-style:dashed;color:var(--c,var(--ink))}
+.chip.sello-f[data-s="fiti"]{--c:var(--st-fiti)} .chip.sello-f[data-s="fitn"]{--c:var(--st-fitn)} .chip.sello-f[data-s="fita"]{--c:var(--st-fita)}
+.chip.sello-f[data-s^="unesco"],.chip.sello-f[data-s="biosfera"],.chip.sello-f[data-s="geoparque"]{--c:var(--st-unesco)}
+.chip.sello-f[data-s^="parque"]{--c:var(--st-verde)}
+/* árbol de resultados */
+.arbol-r{margin-top:14px;display:grid;gap:10px}
+.arbol-r .ruta{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+details.nodo>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;min-height:44px;padding:10px 0}
+details.nodo>summary::-webkit-details-marker{display:none}
+details.nodo>summary::before{content:"+";font-family:var(--f-mono);font-weight:500;color:var(--muted);width:1ch;flex:none}
+details.nodo[open]>summary::before{content:"–"}
+details.nodo .nom{font-weight:800}
+details.nodo .cnt{font-family:var(--f-mono);font-size:12px;color:var(--bg);background:var(--ink);border-radius:999px;padding:0 8px;line-height:1.6}
+details.nodo .mini{font-size:12.5px;color:var(--muted);flex-basis:100%;padding-left:calc(1ch + 10px)}
+details.nodo .dentro{display:grid;gap:10px;padding-bottom:12px}
+details.nodo.n0{border:1.5px solid var(--line-2);border-radius:14px;background:var(--panel-2);padding:0 14px}
+details.nodo.n0>summary .nom{font-family:var(--f-display);font-weight:800;font-size:24px;line-height:1.05;text-transform:uppercase;letter-spacing:.01em}
+details.nodo.n1{border-left:2px solid var(--line-2);padding-left:12px}
+details.nodo.n1>summary .nom{font-size:17.5px}
+details.nodo.n2{border-left:2px dashed var(--line);padding-left:12px}
+details.nodo.n2>summary .nom{font-size:15.5px}
+details.nodo.n1 .cnt,details.nodo.n2 .cnt{background:var(--panel);color:var(--muted);border:1px solid var(--line-2)}
+.sellos-fila{margin-top:10px}
+.pill.aprox{background:var(--accent-soft);color:var(--accent)}
+.pill.aprox::before{border-style:dashed}
+.pill.temporada{background:color-mix(in srgb,var(--st-verde) 14%,var(--panel));color:var(--st-verde)}
+.muestra.siempre{width:26px;height:12px;border-radius:3px;border:2px solid var(--ink);flex:none}
+details.siempre{margin-top:22px;border:1.5px solid var(--line-2);border-radius:14px;background:var(--panel);padding:0 14px}
+details.siempre>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;padding:14px 0;font-weight:700}
+details.siempre>summary::-webkit-details-marker{display:none}
+details.siempre>summary::after{content:"Ver";margin-left:auto;font-size:13px;color:var(--accent)}
+details.siempre[open]>summary::after{content:"Ocultar"}
+details.siempre .arbol-r{margin-top:0;padding-bottom:14px}
+.vacio{margin-top:22px;padding:22px;border:1.5px dashed var(--line-2);border-radius:14px;color:var(--muted);display:grid;gap:10px;justify-items:start}
+.vacio b{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1.5px solid var(--ink);background:var(--panel);color:var(--ink);border-radius:10px;padding:7px 14px;font-weight:700;cursor:pointer;min-height:40px;text-decoration:none}
+.btn:hover{background:var(--panel-2)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.link{border:0;background:none;padding:0;color:var(--accent);font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.carga{margin-top:28px;color:var(--muted);font-family:var(--f-mono);font-size:14px}
+.error{margin-top:22px;padding:16px;border:1.5px solid var(--st-fiti);border-radius:12px;color:var(--ink);background:var(--panel)}
+
+/* ---- calendario ---- */
+.cal-top{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-top:18px}
+.cal-top .anio{display:flex;gap:6px;align-items:center}
+.cal-top .anio b{font-family:var(--f-display);font-weight:900;font-size:40px;line-height:1;color:var(--accent);min-width:3ch;text-align:center}
+.leyenda{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);align-items:center}
+.leyenda span{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:26px;height:11px;border-radius:3px;border:1.5px solid var(--accent)}
+.sw.ok{background:var(--accent)} .sw.prev{border-style:dashed;background:color-mix(in srgb,var(--accent) 16%,var(--panel))}
+.sw.aprox{border:0;height:6px;background:repeating-linear-gradient(135deg,var(--accent) 0 3px,transparent 3px 6px)}
+.sw.finde{border:1px solid var(--line-2);background:color-mix(in srgb,var(--ink) 7%,var(--panel))}
+.cal{margin-top:12px;display:grid;grid-template-columns:var(--g1) var(--g2) repeat(7,minmax(0,1fr));border:1px solid var(--line);border-top:0;background:var(--panel);--g1:46px;--g2:26px;--lane:13px;--num:20px;--cmin:56px;--we:color-mix(in srgb,var(--ink) 6%,transparent)}
+@media (min-width:760px){.cal{--g1:150px;--g2:34px;--lane:19px;--cmin:76px}}
+.chd{position:sticky;top:0;z-index:5;padding:7px 2px;background:var(--bg);border-bottom:2px solid var(--ink);border-top:1px solid var(--line);font-family:var(--f-mono);font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);text-align:center}
+.chd.we{color:var(--accent);font-weight:500}
+.dia{position:relative;min-width:0;background:var(--panel);box-shadow:inset var(--l,1px) 0 0 var(--lc,var(--line)),inset 0 var(--t,1px) 0 var(--tc,var(--line));cursor:pointer}
+.dia.mp1{background:var(--panel-2)}
+.dia.we{background-image:linear-gradient(var(--we),var(--we))}
+.dia.bl{--l:2px;--lc:var(--ink)} .dia.bt{--t:2px;--tc:var(--ink)}
+.dia.fuera{background:var(--bg);background-image:none;opacity:.45;cursor:default}
+.dia.lun{min-height:max(var(--cmin),calc(var(--num) + var(--lanes,0)*(var(--lane) + 2px) + var(--ap,0)*9px + 12px))}
+.dia .num{position:absolute;top:3px;left:5px;font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.dia .num.uno{font-weight:500;color:var(--ink);text-transform:uppercase;font-size:11px}
+.dia.hay .num{color:var(--accent);font-weight:500}
+.dia.hoy .num{background:var(--sol);color:var(--sol-ink);border-radius:4px;padding:0 3px}
+.dia:hover:not(.fuera){outline:2px solid var(--line-2);outline-offset:-2px}
+.wn{display:flex;justify-content:center;padding-top:5px;font-family:var(--f-mono);font-size:10px;color:var(--muted);box-shadow:inset 0 1px 0 var(--line)}
+.ml{min-width:0;box-shadow:inset 0 2px 0 var(--ink);background:var(--panel)}
+.ml.mp1{background:var(--panel-2)}
+.ml .st{position:sticky;top:36px;padding:8px 6px}
+.ml .full{display:none;font-family:var(--f-display);font-weight:800;font-size:25px;line-height:1;text-transform:uppercase}
+.ml .abbr{display:block;font-family:var(--f-display);font-weight:800;font-size:17px;line-height:1;text-transform:uppercase}
+@media (min-width:760px){.ml .full{display:block}.ml .abbr{display:none}.ml .st{padding:10px}}
+.ov{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));pointer-events:none;min-width:0;z-index:2;align-self:start;margin-top:var(--num);grid-auto-rows:var(--lane);gap:2px 0}
+.ova{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));pointer-events:none;align-self:end;margin-bottom:3px;grid-auto-rows:6px;gap:3px 0;z-index:1}
+.bar{pointer-events:auto;display:flex;align-items:center;min-width:0;height:var(--lane);padding:0;border:1.5px solid var(--accent);background:var(--accent);color:var(--accent-ink);font-size:11px;font-weight:700;text-align:left;cursor:pointer;overflow:hidden}
+.bar.prev{border-style:dashed;background:color-mix(in srgb,var(--accent) 15%,var(--panel));color:var(--accent)}
+.bar.cs{margin-left:2px;border-top-left-radius:5px;border-bottom-left-radius:5px}
+.bar.ce{margin-right:2px;border-top-right-radius:5px;border-bottom-right-radius:5px}
+.bar:not(.cs){border-left-width:0} .bar:not(.ce){border-right-width:0}
+.bar .t{display:block;min-width:0;padding:0 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar.mas{background:var(--ink);border-color:var(--ink);color:var(--bg);border-radius:5px;margin-inline:2px;justify-content:center}
+@media (max-width:759px){.bar .t{display:none}.bar{border-width:1px}.bar.mas .t{display:block;padding:0}}
+.apx{height:6px;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--accent) 60%,transparent) 0 3px,transparent 3px 6px)}
+
+/* ---- lugares ---- */
+.arbol{margin-top:18px;display:grid;gap:8px}
+.arbol details{border-left:2px solid var(--line);padding-left:12px;margin-left:4px}
+.arbol>details{border:1.5px solid var(--line-2);border-radius:12px;padding:4px 14px;margin:0;background:var(--panel)}
+.arbol summary{cursor:pointer;display:flex;align-items:center;gap:10px;padding:7px 0;list-style:none;min-height:40px}
+.arbol summary::-webkit-details-marker{display:none}
+.arbol summary::before{content:"+";font-family:var(--f-mono);color:var(--muted);width:1ch}
+.arbol details[open]>summary::before{content:"–"}
+.arbol .nom{font-weight:700}
+.arbol>details>summary .nom{font-family:var(--f-display);font-weight:800;font-size:24px;text-transform:uppercase}
+.arbol .cnt{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.arbol .ver{margin-left:auto}
+.arbol .hoja{display:flex;align-items:center;gap:10px;padding:6px 0 6px 22px;min-height:38px}
+
+/* ---- ventana de ficha ---- */
+.capa{position:fixed;inset:0;z-index:50;background:rgba(8,12,24,.6);display:flex;align-items:flex-end;justify-content:center}
+.hoja-v{background:var(--panel);color:var(--ink);width:100%;max-width:640px;max-height:92vh;overflow-y:auto;border-radius:18px 18px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px));border:1.5px solid var(--ink);border-bottom:0}
+@media (min-width:720px){.capa{align-items:center;padding:24px}.hoja-v{border-radius:18px;border-bottom:1.5px solid var(--ink)}}
+@media (prefers-reduced-motion:no-preference){.hoja-v{animation:sube .18s ease-out}@keyframes sube{from{transform:translateY(16px);opacity:.5}to{transform:none;opacity:1}}}
+.hv-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.hv-top .tipo{font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.cerrar{border:1.5px solid var(--line-2);background:var(--panel);border-radius:50%;width:40px;height:40px;cursor:pointer;font-size:20px;line-height:1;flex:none}
+.hoja-v h2{font-family:var(--f-display);font-weight:800;font-size:clamp(30px,7vw,42px);line-height:1;text-transform:uppercase;margin-top:6px;text-wrap:balance}
+.hoja-v .lugar{margin-top:6px;font-size:15px}
+.hoja-v .sellos{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.fechas{margin-top:16px;display:grid;gap:6px}
+.fechas .f{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 12px;border:1.5px solid var(--line-2);border-radius:10px}
+.fechas .f.ok{border-color:var(--ok)}
+.fechas .f .a{font-family:var(--f-display);font-weight:800;font-size:22px;line-height:1;color:var(--muted);min-width:2.6em}
+.fechas .f .r{font-weight:700}
+.fechas .f .nt{flex-basis:100%;font-size:13px;color:var(--muted)}
+.cada{margin-top:8px;font-family:var(--f-mono);font-size:13px;color:var(--accent)}
+.hoja-v .texto{margin-top:14px;max-width:62ch}
+.hoja-v .bloque{margin-top:16px}
+.hoja-v .bloque h3{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;font-weight:500}
+.temas{display:flex;flex-wrap:wrap;gap:5px}
+.tema{font-size:12.5px;padding:1px 9px;border-radius:6px;background:var(--panel-2);border:1px solid var(--line);color:var(--muted)}
+.aviso{margin-top:16px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+.acciones{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+
+.viaje{margin-top:18px;padding:14px;border-radius:14px;background:var(--sol);color:var(--sol-ink);display:grid;gap:10px}
+.viaje h3{font-family:var(--f-display);font-weight:800;font-size:22px;text-transform:uppercase;line-height:1;margin:0;color:var(--sol-ink)}
+.viaje .bts{display:flex;flex-wrap:wrap;gap:8px}
+.viaje .btn{border-color:var(--sol-ink);background:#fff;color:#1d1600}
+.viaje .btn.pri{background:#1d1600;border-color:#1d1600;color:var(--sol)}
+.viaje small{font-size:12px;opacity:.85}
+.intl{margin-top:14px;padding:10px 14px;border-radius:12px;background:var(--ink);color:var(--bg);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;font-size:14px}
+.intl b{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.intl a{color:var(--sol);font-weight:700}
+.explorar{display:flex;flex-wrap:wrap;gap:6px 14px}
+.explorar a{color:var(--muted)}
+.pie-web{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+  <header class="top">
+    <div class="marca">
+      <span class="pre">Fiestas · costumbres · rarezas</span>
+      <h1>La Escapada <span>Local</span></h1>
+    </div>
+    <p class="lema">Qué se celebra y qué ver en cada sitio, con fechas aunque aún no sean oficiales. Para planear con tiempo.</p>
+  </header>
+
+  <div class="intl" id="intl" hidden><span><b>Internacional · solo tú</b> Lo que has apuntado fuera de España. No sale en la web pública.</span><a href="?">Volver a España</a></div>
+
+  <nav class="tabs" role="tablist" aria-label="Vistas">
+    <button class="tab" role="tab" data-v="buscar" aria-selected="true">Buscar</button>
+    <button class="tab" role="tab" data-v="calendario" aria-selected="false">Calendario</button>
+    <button class="tab" role="tab" data-v="lugares" aria-selected="false">Lugares</button>
+  </nav>
+
+  <section id="filtrosCom">
+    <form class="taquilla" id="taquilla" autocomplete="off">
+      <div class="campos">
+        <div class="campo donde">
+          <label for="donde">Dónde</label>
+          <input id="donde" type="text" placeholder="Pueblo, provincia o comunidad" role="combobox" aria-expanded="false" aria-controls="sugs" aria-autocomplete="list">
+          <button type="button" class="x" id="dondeX" aria-label="Quitar lugar" hidden>×</button>
+          <div class="sugs" id="sugs" role="listbox" hidden></div>
+        </div>
+        <div class="campo desde"><label for="desde">Desde</label><input id="desde" type="date"></div>
+        <div class="campo hasta"><label for="hasta">Hasta</label><input id="hasta" type="date"></div>
+        <button class="ir" type="submit">Buscar</button>
+      </div>
+    </form>
+    <div class="atajos" id="atajos" aria-label="Atajos de fechas"></div>
+    <div class="filtros sellos-fila" id="fSellos" aria-label="Filtrar por sello oficial"></div>
+    <details class="mas" id="mas">
+      <summary>Filtrar por tema</summary>
+      <div class="filtros"><div class="g" id="fTemas"></div></div>
+    </details>
+  </section>
+
+  <main id="contenido"><p class="carga">Cargando fiestas y lugares…</p></main>
+
+  <footer class="pie-web">
+    <span>Las fechas «previstas» salen de la regla de cada fiesta. Confírmalas siempre en la web oficial antes de reservar.</span>
+    <span id="actualizado"></span>
+    <nav class="explorar" id="explorar" aria-label="Explorar"><a href="lugares.html">Por comunidades</a><a href="calendario.html">Por meses</a><a href="sellos.html">Por sellos oficiales</a></nav>
+  </footer>
+</div>
+
+<div class="capa" id="capa" hidden><div class="hoja-v" id="hoja" role="dialog" aria-modal="true" aria-labelledby="hvTitulo"></div></div>
+
+<script src="comun.js"></script>
+<script>
+(function(){
+'use strict';
+const E = window.Escapada;
+const { esc, nrm, cap, dn, desdeDn, isoADn, dnAIso, hoyDn, MESES, M3, D3 } = E;
+const $ = id => document.getElementById(id);
+
+const st = {
+  vista:'buscar', lugar:null, desde:null, hasta:null, temas:new Set(), sellos:new Set(),
+  orden:null, anioCal:null, cargado:false
+};
+let D = { lugares:[], fichas:[], ediciones:{}, sellos:[] };
+let L = null;            // índice de lugares
+let cuentaLugar = new Map(); // fichas por lugar (incluidos sus hijos)
+// Lo de fuera de España solo se ve con sesión de administración y ?internacional=1
+const INTL = new URLSearchParams(location.search).get('internacional') === '1' && !!(E.sb.sesion() && E.sb.sesion().access_token);
+let RUTAS = new Map();     // página para Google de cada ficha
+
+/* ---------- carga ---------- */
+async function cargar(){
+  try{
+    const [lugares, fichas, ediciones, sellos] = await Promise.all([
+      E.sb.leerTodo('lugares','select=id,nombre,nivel,padre_id,en_espana&order=nombre'),
+      E.sb.leerTodo('fichas','select=id,tipo,nombre,resumen,descripcion,lugar_id,donde,temas,sellos,regla,cuando_texto,practico,enlace,instagram,fuente,actualizado_en&estado=eq.publicada&order=nombre'),
+      E.sb.leerTodo('ediciones','select=ficha_id,anio,inicio,fin,estado,nota'),
+      E.sb.leer('sellos','select=codigo,nombre,corto,ambito,orden&order=orden')
+    ]);
+    const amb = E.separarAmbito(lugares, fichas, INTL);
+    D.lugares = amb.lugares; D.fichas = amb.fichas; D.sellos = sellos || [];
+    D.ediciones = {};
+    ediciones.forEach(e => { (D.ediciones[e.ficha_id] = D.ediciones[e.ficha_id] || []).push(e); });
+    L = E.indiceLugares(D.lugares);
+    RUTAS = INTL ? new Map() : E.rutasFichas(D.fichas, L);
+    if (INTL){ $('intl').hidden = false; $('explorar').hidden = true; $('donde').placeholder = 'Ciudad o país'; document.title = 'Internacional · La Escapada Local'; }
+    cuentaLugar = new Map();
+    D.fichas.forEach(f => L.cadena(f.lugar_id).forEach(l => cuentaLugar.set(l.id, (cuentaLugar.get(l.id)||0) + 1)));
+    const ult = D.fichas.reduce((m,f) => f.actualizado_en > m ? f.actualizado_en : m, '');
+    if (ult){ const d = new Date(ult); $('actualizado').textContent = 'Actualizado el ' + d.getDate() + ' de ' + MESES[d.getMonth()] + ' de ' + d.getFullYear(); }
+    st.cargado = true;
+    leerURL();
+    pintarFiltros();
+    render();
+    abrirDesdeHash();
+  }catch(err){
+    $('contenido').innerHTML = '<div class="error"><b>No se ha podido cargar la agenda.</b><br>' + esc(err.message || '') + ' Vuelve a intentarlo en un rato.</div>';
+  }
+}
+
+/* ---------- URL (para compartir búsquedas) ---------- */
+function leerURL(){
+  const q = new URLSearchParams(location.search);
+  const lg = q.get('donde'); if (lg && L.porId.has(lg)) st.lugar = lg;
+  const de = isoADn(q.get('desde')), ha = isoADn(q.get('hasta'));
+  if (de != null) st.desde = de; if (ha != null) st.hasta = ha;
+  if (st.desde != null && st.hasta != null && st.hasta < st.desde) st.hasta = st.desde;
+  (q.get('temas')||'').split(',').filter(Boolean).forEach(t => st.temas.add(t));
+  (q.get('sellos')||'').split(',').filter(Boolean).forEach(s => st.sellos.add(s));
+  const v = q.get('vista'); if (['buscar','calendario','lugares'].includes(v)) st.vista = v;
+  if (st.temas.size) $('mas').open = true;
+  sincronizarCampos();
+}
+function escribirURL(){
+  const q = new URLSearchParams();
+  if (INTL) q.set('internacional', '1');
+  if (st.vista !== 'buscar') q.set('vista', st.vista);
+  if (st.lugar) q.set('donde', st.lugar);
+  if (st.desde != null) q.set('desde', dnAIso(st.desde));
+  if (st.hasta != null) q.set('hasta', dnAIso(st.hasta));
+  if (st.temas.size) q.set('temas', [...st.temas].join(','));
+  if (st.sellos.size) q.set('sellos', [...st.sellos].join(','));
+  const s = q.toString();
+  try{ history.replaceState(null,'', location.pathname + (s ? '?' + s : '') + location.hash); }catch(_){}
+}
+function sincronizarCampos(){
+  $('donde').value = st.lugar ? nombreLugar(st.lugar) : '';
+  $('dondeX').hidden = !st.lugar;
+  $('desde').value = st.desde != null ? dnAIso(st.desde) : '';
+  $('hasta').value = st.hasta != null ? dnAIso(st.hasta) : '';
+}
+const nombreLugar = id => { const l = L.porId.get(id); return l ? l.nombre : ''; };
+
+/* ---------- buscador de lugares ---------- */
+let sugIdx = -1, sugLista = [];
+const PESO = { pais:0, region:1, provincia:2, comarca:3, municipio:4, barrio:5, paraje:6 };
+function sugerir(){
+  const q = nrm($('donde').value);
+  const caja = $('sugs');
+  if (!q){ caja.hidden = true; $('donde').setAttribute('aria-expanded','false'); return; }
+  sugLista = D.lugares
+    .filter(l => cuentaLugar.get(l.id) && nrm(l.nombre).includes(q))
+    .sort((a,b) => (nrm(a.nombre).startsWith(q)?0:1) - (nrm(b.nombre).startsWith(q)?0:1) || PESO[a.nivel]-PESO[b.nivel] || (cuentaLugar.get(b.id)||0)-(cuentaLugar.get(a.id)||0))
+    .slice(0, 12);
+  sugIdx = sugLista.length ? 0 : -1;
+  caja.innerHTML = sugLista.length ? sugLista.map((l,i) => {
+    const padre = L.cadena(l.id).slice(1).map(x => x.nombre).filter((n,j,arr) => arr.indexOf(n)===j).join(' · ');
+    return '<button type="button" class="sug" role="option" data-id="'+l.id+'" aria-selected="'+(i===sugIdx)+'"><span><b>'+esc(l.nombre)+'</b> <small>'+esc(E.NIVELES[l.nivel]+(padre?' · '+padre:''))+'</small></span><span class="n">'+cuentaLugar.get(l.id)+'</span></button>';
+  }).join('') : '<p style="padding:10px;margin:0;color:var(--muted)">No hay nada apuntado en un lugar con ese nombre.</p>';
+  caja.hidden = false; $('donde').setAttribute('aria-expanded','true');
+}
+function elegirLugar(id){
+  st.lugar = id; $('sugs').hidden = true; $('donde').setAttribute('aria-expanded','false');
+  sincronizarCampos(); ir();
+}
+$('donde').addEventListener('input', sugerir);
+$('donde').addEventListener('focus', () => { if ($('donde').value && !st.lugar) sugerir(); });
+$('donde').addEventListener('keydown', e => {
+  const caja = $('sugs'); if (caja.hidden || !sugLista.length) return;
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp'){
+    e.preventDefault(); sugIdx = (sugIdx + (e.key==='ArrowDown'?1:-1) + sugLista.length) % sugLista.length;
+    caja.querySelectorAll('.sug').forEach((b,i) => b.setAttribute('aria-selected', String(i===sugIdx)));
+  } else if (e.key === 'Enter'){ e.preventDefault(); if (sugIdx >= 0) elegirLugar(sugLista[sugIdx].id); }
+  else if (e.key === 'Escape'){ caja.hidden = true; }
+});
+$('sugs').addEventListener('mousedown', e => { const b = e.target.closest('.sug'); if (b){ e.preventDefault(); elegirLugar(b.dataset.id); } });
+$('dondeX').addEventListener('click', () => { st.lugar = null; sincronizarCampos(); $('donde').focus(); ir(); });
+document.addEventListener('click', e => { if (!e.target.closest('.campo.donde')) $('sugs').hidden = true; });
+
+$('taquilla').addEventListener('submit', e => {
+  e.preventDefault();
+  if ($('donde').value.trim() && !st.lugar && sugLista.length) st.lugar = sugLista[0].id;
+  if (!$('donde').value.trim()) st.lugar = null;
+  st.desde = isoADn($('desde').value); st.hasta = isoADn($('hasta').value);
+  if (st.desde != null && st.hasta == null) st.hasta = st.desde;
+  if (st.hasta != null && st.desde == null) st.desde = st.hasta;
+  if (st.desde != null && st.hasta < st.desde){ const t = st.desde; st.desde = st.hasta; st.hasta = t; }
+  $('sugs').hidden = true; sincronizarCampos(); ir();
+});
+['desde','hasta'].forEach(id => $(id).addEventListener('change', () => {
+  st.desde = isoADn($('desde').value); st.hasta = isoADn($('hasta').value);
+  if (st.desde != null && (st.hasta == null || st.hasta < st.desde) && id === 'desde') st.hasta = st.desde + 2;
+  sincronizarCampos(); ir();
+}));
+function ir(){ if (st.vista === 'lugares') st.vista = 'buscar'; render(); }
+
+/* ---------- atajos de fechas ---------- */
+function atajos(){
+  const h = hoyDn(), H = desdeDn(h);
+  // Fin de semana: sábado y domingo (si hoy es domingo, solo hoy)
+  const fa = H.w === 0 ? h : h + (6 - H.w), fb = H.w === 0 ? h : fa + 1;
+  let y = H.y; let ss = E.pascua(y); if (ss < h) { y++; ss = E.pascua(y); }
+  const yv = H.m > 9 ? H.y + 1 : H.y;
+  const out = [
+    { t:'Este finde', a: fa, b: fb },
+    { t:'Semana Santa ' + y, a: ss - 7, b: ss + 1 },
+    { t:'Verano ' + yv, a: dn(yv,6,21), b: dn(yv,9,22) },
+    { t:'Próximos 3 meses', a: h, b: h + 91 },
+    { t:'Todo ' + (H.y + (H.m >= 10 ? 1 : 0)), a: dn(H.y + (H.m >= 10 ? 1 : 0),1,1), b: dn(H.y + (H.m >= 10 ? 1 : 0),12,31) }
+  ];
+  $('atajos').innerHTML = out.map((o,i) => '<button type="button" class="chip" data-a="'+o.a+'" data-b="'+o.b+'" aria-pressed="'+(st.desde===o.a && st.hasta===o.b)+'">'+esc(o.t)+'</button>').join('')
+    + (st.desde != null ? '<button type="button" class="chip" data-limpiar="1">Sin fechas</button>' : '');
+}
+$('atajos').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  if (b.dataset.limpiar){ st.desde = st.hasta = null; }
+  else if (st.desde === +b.dataset.a && st.hasta === +b.dataset.b){ st.desde = st.hasta = null; }
+  else { st.desde = +b.dataset.a; st.hasta = +b.dataset.b; }
+  sincronizarCampos(); ir();
+});
+
+/* ---------- filtros de tema y sello ---------- */
+function pintarFiltros(){
+  const usados = new Set(); const temas = new Map();
+  D.fichas.forEach(f => { (f.sellos||[]).forEach(s => usados.add(s)); (f.temas||[]).forEach(t => temas.set(t, (temas.get(t)||0)+1)); });
+  const sellosUsados = D.sellos.filter(s => usados.has(s.codigo));
+  $('fSellos').hidden = !sellosUsados.length;
+  $('fSellos').innerHTML = '<span class="lbl">Con sello</span><div class="g">' + sellosUsados.map(s =>
+    '<button type="button" class="chip sello-f" data-s="'+esc(s.codigo)+'" title="'+esc(s.nombre)+'" aria-pressed="'+st.sellos.has(s.codigo)+'">'+esc(s.corto)+'</button>').join('') + '</div>';
+  $('fTemas').innerHTML = [...temas.entries()].sort((a,b)=>a[0].localeCompare(b[0],'es')).map(([t,n]) =>
+    '<button type="button" class="chip" data-t="'+esc(t)+'" aria-pressed="'+st.temas.has(t)+'">'+esc(t)+'</button>').join('');
+}
+function clicFiltro(e){
+  const b = e.target.closest('.chip'); if (!b) return;
+  if (b.dataset.s){ const s = b.dataset.s; st.sellos.has(s) ? st.sellos.delete(s) : st.sellos.add(s); }
+  if (b.dataset.t){ const t = b.dataset.t; st.temas.has(t) ? st.temas.delete(t) : st.temas.add(t); }
+  pintarFiltros(); render();
+}
+$('mas').addEventListener('click', clicFiltro);
+$('fSellos').addEventListener('click', clicFiltro);
+
+/* ---------- filtrado ---------- */
+function pasa(f){
+  if (st.lugar && !L.cadena(f.lugar_id).some(l => l.id === st.lugar)) return false;
+  if (st.temas.size && !(f.temas||[]).some(t => st.temas.has(t))) return false;
+  if (st.sellos.size && !(f.sellos||[]).some(s => st.sellos.has(s))) return false;
+  return true;
+}
+function aparicionesEn(f, a, b){
+  const y0 = desdeDn(a).y - 1, y1 = desdeDn(b).y;
+  return E.apariciones(f, D.ediciones[f.id], y0, y1).filter(x => !x.cancelada && x.a <= b && x.b >= a);
+}
+
+/* ---------- tarjetas ---------- */
+function sellosHTML(f){
+  const nombres = Object.fromEntries(D.sellos.map(s => [s.codigo, s]));
+  return (f.sellos||[]).map(s => nombres[s] ? '<span class="sello" data-s="'+esc(s)+'" title="'+esc(nombres[s].nombre)+'">'+esc(nombres[s].corto)+'</span>' : '').join('');
+}
+function bloqueFecha(f, ap){
+  if (!ap) return '<div class="fecha"><b>∞</b><span>siempre</span></div>';
+  const A = desdeDn(ap.a), B = desdeDn(ap.b);
+  if (ap.aprox){
+    const m = A.m === B.m ? M3[A.m-1] : M3[A.m-1] + '–' + M3[B.m-1];
+    return '<div class="fecha"><b>~</b><span>'+esc(m)+'</span></div>';
+  }
+  if (ap.a === ap.b) return '<div class="fecha"><b>'+A.d+'</b><span>'+D3[A.w]+' · '+M3[A.m-1]+'</span></div>';
+  const big = A.m === B.m ? A.d + '–' + B.d : A.d + '–' + B.d;
+  const sm = A.m === B.m ? M3[A.m-1] : M3[A.m-1] + '–' + M3[B.m-1];
+  return '<div class="fecha"><b class="'+(big.length>4?'largo':'')+'">'+big+'</b><span>'+sm+'</span></div>';
+}
+function tarjeta(f, ap, clase){
+  const lugar = L.etiqueta(f.lugar_id);
+  let cuando = '';
+  if (ap && ap.aprox) cuando = E.textoAprox(ap, f.regla);
+  else if (ap && ap.a !== ap.b) cuando = E.textoRango(ap.a, ap.b, true) + (desdeDn(ap.a).y !== desdeDn(hoyDn()).y ? ' ' + desdeDn(ap.a).y : '');
+  else if (ap) cuando = D3[desdeDn(ap.a).w] + ' ' + desdeDn(ap.a).d + ' ' + M3[desdeDn(ap.a).m-1] + ' ' + desdeDn(ap.a).y;
+  const pill = !ap ? '<span class="pill siempre">Siempre</span>'
+    : f.tipo === 'temporada' ? '<span class="pill temporada">Temporada</span>'
+    : ap.estado === 'confirmada' ? '<span class="pill confirmada">Confirmada</span>'
+    : ap.aprox ? '<span class="pill aprox" title="Puede coincidir: aún no hay fecha exacta">Más o menos</span>'
+    : '<span class="pill prevista" title="Calculada con la regla de cada año">'+(ap.estado==='provisional'?'Provisional':'Prevista')+'</span>';
+  return '<button type="button" class="ficha '+(clase||'')+'" data-id="'+f.id+'"'+(ap?' data-y="'+ap.y+'"':'')+'>'
+    + bloqueFecha(f, ap)
+    + '<span class="cuerpo"><h5>'+esc(f.nombre)+'</h5><span class="donde">'+esc(lugar)+'</span>'
+    + (cuando ? '<span class="cuando" style="display:block">'+esc(cuando)+'</span>' : '')
+    + '<span class="pie">'+pill+sellosHTML(f)+'</span></span></button>';
+}
+const lista = items => '<div class="lista">' + items.join('') + '</div>';
+
+/* ---------- vista Buscar ---------- */
+// Árbol de lugares con los resultados: comunidad › provincia › ciudad › barrio.
+// Empieza un nivel por debajo del lugar buscado y se salta los niveles con un solo hijo.
+function arbol(items){
+  const raiz = { id:'_', nombres:[], hijos:new Map(), items:[], n:0, ap:0 };
+  items.forEach(it => {
+    let ch = L.cadena(it.f.lugar_id).slice().reverse();
+    if (st.lugar){ const i = ch.findIndex(l => l.id === st.lugar); ch = ch.slice(i + 1); }
+    else ch = ch.filter(l => !(l.nivel === 'pais' && l.nombre === 'España'));
+    let nodo = raiz; nodo.n++; if (it.ap && it.ap.aprox) nodo.ap++;
+    ch.forEach(l => {
+      if (!nodo.hijos.has(l.id)) nodo.hijos.set(l.id, { id:l.id, nombres:[l.nombre], nivel:l.nivel, hijos:new Map(), items:[], n:0, ap:0 });
+      nodo = nodo.hijos.get(l.id); nodo.n++; if (it.ap && it.ap.aprox) nodo.ap++;
+    });
+    nodo.items.push(it);
+  });
+  const comprimir = n => {
+    while (!n.items.length && n.hijos.size === 1){
+      const h = [...n.hijos.values()][0];
+      n.nombres = n.nombres.concat(h.nombres.filter(x => x !== n.nombres[n.nombres.length - 1]));
+      n.id = h.id; n.hijos = h.hijos; n.items = h.items; n.nivel = h.nivel;
+    }
+    n.hijos.forEach(comprimir);
+    return n;
+  };
+  return comprimir(raiz);
+}
+const porFecha = (x,y) => (x.ap ? x.ap.a : 1e9) - (y.ap ? y.ap.a : 1e9) || x.f.nombre.localeCompare(y.f.nombre,'es');
+function pintarArbol(raiz, total){
+  const todoAbierto = total <= 12;
+  const nodo = (n, d, hermanos) => {
+    const abierto = todoAbierto || n.n <= 6 || hermanos === 1;
+    const nombre = n.nombres.join(' › ');
+    const mini = n.ap && n.ap < n.n ? '<span class="mini">'+(n.n - n.ap)+' con fecha · '+n.ap+' más o menos</span>' : '';
+    return '<details class="nodo n'+Math.min(d,2)+'"'+(abierto?' open':'')+'><summary><span class="nom">'+esc(nombre)+'</span><span class="cnt">'+n.n+'</span>'+mini+'</summary><div class="dentro">'+contenido(n, d + 1)+'</div></details>';
+  };
+  // Un grupo con una sola cosa no es un grupo: esas fichas van sueltas (cada una ya dice su lugar)
+  const juntar = n => { const out = n.items.slice(); n.hijos.forEach(c => out.push(...juntar(c))); return out; };
+  const tarjetas = its => lista(its.slice().sort(porFecha).map(x => tarjeta(x.f, x.ap, x.ap ? (x.ap.aprox ? 'puede' : 'seguro') : '')));
+  const contenido = (n, d) => {
+    const hijos = [...n.hijos.values()].sort((p,q) => q.n - p.n || p.nombres[0].localeCompare(q.nombres[0],'es'));
+    const unos = hijos.filter(c => c.n === 1);
+    // Con una sola ficha suelta en el primer nivel, mejor su propio lugar que «Otros sitios · 1»
+    const juntarUnos = !(d === 0 && n.items.length + unos.length === 1);
+    const grupos = juntarUnos ? hijos.filter(c => c.n > 1) : hijos;
+    const sueltos = juntarUnos ? n.items.concat(...unos.map(juntar)) : n.items.slice();
+    let h = '';
+    if (d === 0 && grupos.length && sueltos.length){
+      grupos.forEach(c => { h += nodo(c, d, grupos.length + 1); });
+      h += nodo({ nombres:['Otros sitios'], hijos:new Map(), items:sueltos, n:sueltos.length, ap:sueltos.filter(x => x.ap && x.ap.aprox).length }, d, grupos.length + 1);
+      return h;
+    }
+    if (sueltos.length) h += tarjetas(sueltos);
+    grupos.forEach(c => { h += nodo(c, d, grupos.length); });
+    return h;
+  };
+  const tieneGrupos = [...raiz.hijos.values()].some(c => c.n > 1);
+  return { html: '<div class="arbol-r">' + (raiz.nombres.length ? '<p class="ruta">'+esc(raiz.nombres.join(' › '))+'</p>' : '') + contenido(raiz, 0) + '</div>', tieneGrupos };
+}
+function vistaBuscar(){
+  const h = hoyDn();
+  const conFechas = st.desde != null;
+  const a = conFechas ? st.desde : h;
+  const b = conFechas ? st.hasta : (st.lugar ? h + 365 : h + 60);
+  const fichas = D.fichas.filter(pasa);
+  const items = [], siempre = [];
+  fichas.forEach(f => {
+    if (f.tipo === 'siempre'){ siempre.push({ f, ap:null }); return; }
+    aparicionesEn(f, a, b).forEach(ap => items.push({ f, ap }));
+  });
+  const total = items.length, nAprox = items.filter(x => x.ap.aprox).length;
+  const lugarNom = st.lugar ? nombreLugar(st.lugar) : null;
+  let titulo;
+  if (conFechas) titulo = (lugarNom ? lugarNom + ', ' : '') + (a === b ? E.textoRango(a,a,true) + ' ' + desdeDn(a).y : 'del ' + E.textoRango(a,b,false) + (desdeDn(a).y === desdeDn(b).y ? ' ' + desdeDn(b).y : ''));
+  else if (lugarNom) titulo = lugarNom + ' en los próximos 12 meses';
+  else titulo = 'Lo próximo';
+
+  const raiz = arbol(items);
+  const ar = pintarArbol(raiz, total);
+  const orden = ar.tieneGrupos ? (st.orden || 'lugar') : 'fecha';
+  const cuenta = total + (total === 1 ? ' cosa' : ' cosas') + (nAprox ? ' · ' + nAprox + ' más o menos' : '') + (siempre.length && st.lugar ? ' · ' + siempre.length + ' siempre' : '');
+
+  let html = '<div class="resumen"><h2>'+esc(titulo)+'</h2><span class="cuenta">'+cuenta+'</span>'
+    + (ar.tieneGrupos ? '<span class="orden">Ver: <button type="button" data-o="lugar" aria-pressed="'+(orden==='lugar')+'">por lugar</button><button type="button" data-o="fecha" aria-pressed="'+(orden==='fecha')+'">por fecha</button></span>' : '')
+    + '</div>';
+  if (!conFechas && !st.lugar && !st.temas.size && !st.sellos.size)
+    html += '<p style="margin-top:10px;color:var(--muted)">Lo que pasa en los próximos 60 días. Elige un sitio y unas fechas para planear tu escapada.</p>';
+  if (total) html += orden === 'lugar' ? ar.html : '<div style="margin-top:14px">' + lista(items.slice().sort(porFecha).map(x => tarjeta(x.f, x.ap, x.ap.aprox ? 'puede' : 'seguro'))) + '</div>';
+
+  if (st.lugar && siempre.length){
+    const abierto = !conFechas;
+    const ars = pintarArbol(arbol(siempre), siempre.length);
+    html += '<details class="siempre"'+(abierto?' open':'')+'><summary><span class="muestra siempre"></span>'
+      + (conFechas ? 'Y además, ' + siempre.length + (siempre.length===1?' cosa que siempre está':' cosas que siempre están') + ' en ' + esc(lugarNom) : 'Siempre en ' + esc(lugarNom) + ' · ' + siempre.length)
+      + '</summary>' + ars.html + '</details>';
+  }
+  if (!total && !(st.lugar && siempre.length)){
+    if (!D.fichas.length) html += '<div class="vacio"><b>'+(INTL ? 'Todavía no has apuntado nada fuera de España.' : 'Todavía no hay fichas publicadas.')+'</b>Se publican desde el panel de administración, revisando los candidatos de cada barrido.</div>';
+    else html += '<div class="vacio"><b>No hay nada apuntado con esa búsqueda.</b>Prueba con un rango de fechas más amplio, un lugar más grande o sin filtros.'
+      + ((st.temas.size||st.sellos.size) ? '<button type="button" class="btn" data-quitar="filtros">Quitar filtros de tema y sello</button>' : '') + '</div>';
+  }
+  return html;
+}
+
+/* ---------- vista Calendario ---------- */
+function isoSemana(lun){ const j = lun + 3, y = desdeDn(j).y; return Math.floor((j - dn(y,1,1)) / 7) + 1; }
+function carriles(items, lun){
+  const segs = items.filter(it => it.ap.a <= lun + 6 && it.ap.b >= lun).map(it => ({ it, c1: Math.max(it.ap.a, lun) - lun, c2: Math.min(it.ap.b, lun + 6) - lun, cs: it.ap.a >= lun, ce: it.ap.b <= lun + 6 }));
+  segs.sort((p,q) => p.c1 - q.c1 || (q.c2 - q.c1) - (p.c2 - p.c1) || p.it.f.nombre.localeCompare(q.it.f.nombre,'es'));
+  const fines = [];
+  segs.forEach(s => { let l = fines.findIndex(f => f < s.c1); if (l < 0){ l = fines.length; fines.push(0); } fines[l] = s.c2; s.lane = l; });
+  return { segs, n: fines.length };
+}
+const MAXC = 3;
+function anioPorDefecto(){ if (st.desde != null) return desdeDn(st.desde).y; const H = desdeDn(hoyDn()); return H.m >= 11 ? H.y + 1 : H.y; }
+function vistaCalendario(){
+  if (st.anioCal == null) st.anioCal = anioPorDefecto();
+  const y = st.anioCal, ini = dn(y,1,1), fin = dn(y,12,31), h = hoyDn();
+  const l0 = ini - ((desdeDn(ini).w + 6) % 7), filas = Math.floor((fin - l0) / 7) + 1;
+  const exactos = [], aprox = [];
+  D.fichas.filter(pasa).forEach(f => {
+    if (f.tipo === 'siempre') return;
+    aparicionesEn(f, ini, fin).forEach(ap => (ap.aprox || f.tipo === 'temporada' ? aprox : exactos).push({ f, ap }));
+  });
+  const ocupado = new Set(); exactos.forEach(it => { for (let d = it.ap.a; d <= it.ap.b; d++) ocupado.add(d); });
+  let out = '<div class="chd" style="grid-row:1;grid-column:1">Mes</div><div class="chd" style="grid-row:1;grid-column:2">Sem</div>';
+  ['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'].forEach((n,j) => { out += '<div class="chd'+(j>=5?' we':'')+'" style="grid-row:1;grid-column:'+(j+3)+'">'+n+'</div>'; });
+  for (let i = 0; i < filas; i++){
+    const lun = l0 + 7*i, r = i + 2, ex = carriles(exactos, lun), ax = carriles(aprox, lun);
+    const visibles = Math.min(ex.n, MAXC), sobran = ex.segs.filter(s => s.lane >= MAXC);
+    out += '<div class="wn" style="grid-row:'+r+';grid-column:2">'+isoSemana(lun)+'</div>';
+    for (let j = 0; j < 7; j++){
+      const d = lun + j, X = desdeDn(d), dentro = X.y === y, arriba = desdeDn(d - 7), izq = j > 0 ? desdeDn(d - 1) : null;
+      const c = ['dia','mp'+(X.m%2)];
+      if (j >= 5) c.push('we'); if (!dentro) c.push('fuera'); if (j === 0) c.push('lun');
+      if (dentro && i > 0 && arriba.m !== X.m) c.push('bt'); if (dentro && izq && izq.m !== X.m) c.push('bl');
+      if (ocupado.has(d)) c.push('hay'); if (d === h) c.push('hoy');
+      const sty = 'grid-row:'+r+';grid-column:'+(j+3) + (j === 0 ? ';--lanes:'+(visibles + (sobran.length?1:0))+';--ap:'+Math.min(ax.n,2) : '');
+      out += '<div class="'+c.join(' ')+'" style="'+sty+'"'+(dentro?' data-dia="'+d+'"':'')+'><span class="num'+(X.d===1?' uno':'')+'">'+(X.d===1 ? X.d+' '+M3[X.m-1] : X.d)+'</span></div>';
+    }
+    const vis = ex.segs.filter(s => s.lane < MAXC);
+    if (vis.length || sobran.length){
+      out += '<div class="ov" style="grid-row:'+r+';grid-column:3/10">' + vis.map(s =>
+        '<button type="button" class="bar '+(s.it.ap.estado==='confirmada'?'ok':'prev')+(s.cs?' cs':'')+(s.ce?' ce':'')+'" style="grid-column:'+(s.c1+1)+'/'+(s.c2+2)+';grid-row:'+(s.lane+1)+'" data-id="'+s.it.f.id+'" data-y="'+s.it.ap.y+'" aria-label="'+esc(s.it.f.nombre+', '+E.textoRango(s.it.ap.a,s.it.ap.b,false))+'"><span class="t">'+esc(s.it.f.nombre)+'</span></button>').join('')
+        + (sobran.length ? '<button type="button" class="bar mas" style="grid-column:1/8;grid-row:'+(MAXC+1)+'" data-semana="'+lun+'"><span class="t">+'+sobran.length+' más esta semana</span></button>' : '')
+        + '</div>';
+    }
+    if (ax.segs.length) out += '<div class="ova" style="grid-row:'+r+';grid-column:3/10">' + ax.segs.filter(s => s.lane < 2).map(s => '<span class="apx" style="grid-column:'+(s.c1+1)+'/'+(s.c2+2)+';grid-row:'+(s.lane+1)+'"></span>').join('') + '</div>';
+  }
+  for (let m = 1; m <= 12; m++){
+    const r1 = Math.floor((dn(y,m,1) - l0) / 7) + 2, r2 = m < 12 ? Math.floor((dn(y,m+1,1) - l0) / 7) + 2 : filas + 2;
+    out += '<div class="ml mp'+(m%2)+'" style="grid-row:'+r1+'/'+r2+';grid-column:1"><div class="st"><span class="full">'+cap(MESES[m-1])+'</span><span class="abbr">'+cap(M3[m-1])+'</span></div></div>';
+  }
+  return '<div class="cal-top"><div class="anio"><button type="button" class="btn" data-anio="-1" aria-label="Año anterior">‹</button><b>'+y+'</b><button type="button" class="btn" data-anio="1" aria-label="Año siguiente">›</button></div>'
+    + '<div class="leyenda"><span><span class="sw ok"></span>Confirmada</span><span><span class="sw prev"></span>Prevista</span><span><span class="sw aprox"></span>Más o menos</span><span><span class="sw finde"></span>Fin de semana</span></div></div>'
+    + (st.lugar ? '<p style="margin-top:8px;color:var(--muted)">Solo lo de <b style="color:var(--ink)">'+esc(nombreLugar(st.lugar))+'</b>. <button type="button" class="link" data-quitar="lugar">Ver todo</button></p>' : '')
+    + '<div class="cal" aria-label="Calendario '+y+'">'+out+'</div>';
+}
+
+/* ---------- vista Lugares ---------- */
+function vistaLugares(){
+  const raices = D.lugares.filter(l => !l.padre_id && cuentaLugar.get(l.id)).sort((a,b) => a.nombre.localeCompare(b.nombre,'es'));
+  if (!raices.length) return '<div class="vacio"><b>Todavía no hay lugares.</b>'+(INTL ? 'Aparecen al aprobar candidatos de otros países en el panel.' : 'Aparecen al publicar las primeras fichas.')+'</div>';
+  const rama = (l, prof) => {
+    const hijos = (L.hijos.get(l.id) || []).filter(h => cuentaLugar.get(h.id)).sort((a,b) => a.nombre.localeCompare(b.nombre,'es'));
+    const ver = '<button type="button" class="btn ver" data-lugar="'+l.id+'">Ver</button>';
+    if (!hijos.length) return '<div class="hoja"><span class="nom">'+esc(l.nombre)+'</span><span class="cnt">'+cuentaLugar.get(l.id)+'</span>'+ver+'</div>';
+    return '<details'+(raices.length===1?' open':'')+'><summary><span class="nom">'+esc(l.nombre)+'</span><span class="cnt">'+cuentaLugar.get(l.id)+'</span>'+ver+'</summary>'+hijos.map(h => rama(h, prof+1)).join('')+'</details>';
+  };
+  return '<p style="margin-top:16px;color:var(--muted)">Todo lo apuntado, por sitios. Pulsa «Ver» para buscar en ese lugar.</p><div class="arbol">'+raices.map(r => rama(r,0)).join('')+'</div>';
+}
+
+/* ---------- render ---------- */
+function render(){
+  if (!st.cargado) return;
+  document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', String(t.dataset.v === st.vista)));
+  $('filtrosCom').hidden = st.vista === 'lugares';
+  const cal = st.vista === 'calendario';
+  document.querySelectorAll('.campo.desde,.campo.hasta').forEach(c => c.hidden = cal);
+  $('taquilla').classList.toggle('solo-lugar', cal);
+  $('atajos').hidden = cal;
+  atajos();
+  $('contenido').innerHTML = st.vista === 'calendario' ? vistaCalendario() : st.vista === 'lugares' ? vistaLugares() : vistaBuscar();
+  escribirURL();
+}
+
+/* ---------- ventana de ficha ---------- */
+function abrirCapa(html){ $('hoja').innerHTML = html; $('capa').hidden = false; $('hoja').scrollTop = 0; const c = $('hoja').querySelector('.cerrar'); if (c) c.focus(); document.body.style.overflow = 'hidden'; }
+function cerrarCapa(){ $('capa').hidden = true; $('hoja').innerHTML = ''; document.body.style.overflow = ''; if (/^#f-/.test(location.hash)) try{ history.replaceState(null,'', location.pathname + location.search); }catch(_){} }
+function abrirFicha(id){
+  const f = D.fichas.find(x => x.id === id); if (!f) return;
+  const H = desdeDn(hoyDn()).y;
+  const tipos = { sucede:'Sucede', temporada:'De temporada', siempre:'Siempre está' };
+  const aps = f.tipo === 'siempre' ? [] : E.apariciones(f, D.ediciones[f.id], H, H + 1);
+  const filas = aps.map(ap => {
+    if (ap.cancelada) return '<div class="f"><span class="a">'+ap.y+'</span><span class="r">No se celebra</span>'+(ap.nota?'<span class="nt">'+esc(ap.nota)+'</span>':'')+'</div>';
+    const txt = ap.aprox ? E.textoAprox(ap, f.regla) : (ap.a === ap.b ? cap(E.DIAS[desdeDn(ap.a).w]) + ' ' + desdeDn(ap.a).d + ' de ' + MESES[desdeDn(ap.a).m-1] : E.textoRango(ap.a, ap.b, true));
+    const pill = ap.estado === 'confirmada' ? '<span class="pill confirmada">Confirmada</span>' : '<span class="pill prevista">'+(ap.estado==='provisional'?'Provisional':(ap.aprox?'Más o menos':'Prevista'))+'</span>';
+    return '<div class="f'+(ap.estado==='confirmada'?' ok':'')+'"><span class="a">'+ap.y+'</span><span class="r">'+esc(txt)+'</span>'+pill+(ap.nota?'<span class="nt">'+esc(ap.nota)+'</span>':'')+'</div>';
+  }).join('');
+  const lugar = L.cadena(f.lugar_id)[0];
+  const pr = f.practico || {};
+  const practico = [['inscripcion','Entradas o inscripción'],['cortes','Cortes y tráfico'],['alojamiento','Alojamiento'],['consejo','Consejo']].filter(([k]) => pr[k]).map(([k,t]) => '<div class="bloque"><h3>'+t+'</h3><p>'+esc(pr[k])+'</p></div>').join('');
+  const enl = E.urlSegura(f.enlace), ig = E.urlSegura(f.instagram);
+  abrirCapa('<div class="hv-top"><span class="tipo">'+tipos[f.tipo]+'</span><button type="button" class="cerrar" data-cerrar="1" aria-label="Cerrar">×</button></div>'
+    + '<h2 id="hvTitulo">'+esc(f.nombre)+'</h2>'
+    + '<p class="lugar">'+esc(L.etiqueta(f.lugar_id,{conPais:true}))+(f.donde?' · '+esc(f.donde):'')+'</p>'
+    + ((f.sellos||[]).length ? '<div class="sellos">'+sellosHTML(f)+'</div>' : '')
+    + (f.tipo !== 'siempre' ? '<div class="fechas">'+filas+'</div><p class="cada">Cada año: '+esc(f.cuando_texto || E.reglaEnPalabras(f.regla))+'</p>' : '')
+    + (f.resumen ? '<p class="texto">'+esc(f.resumen)+'</p>' : '')
+    + (f.descripcion ? '<p class="texto">'+esc(f.descripcion)+'</p>' : '')
+    + ((f.temas||[]).length ? '<div class="bloque"><h3>Temas</h3><div class="temas">'+f.temas.map(t => '<span class="tema">'+esc(t)+'</span>').join('')+'</div></div>' : '')
+    + bloqueViaje(f)
+    + practico
+    + '<div class="acciones">'
+      + (lugar ? '<button type="button" class="btn pri" data-lugar="'+lugar.id+'">Qué más hay en '+esc(lugar.nombre)+'</button>' : '')
+      + (enl ? '<a class="btn" href="'+esc(enl)+'" target="_blank" rel="noopener">Web oficial</a>' : '')
+      + (ig ? '<a class="btn" href="'+esc(ig)+'" target="_blank" rel="noopener">Instagram</a>' : '')
+      + (RUTAS.get(f.id) ? '<a class="btn" href="'+esc(RUTAS.get(f.id))+'">Página de '+(f.tipo==='siempre'?'la ficha':'la fiesta')+'</a>' : '')
+      + '<button type="button" class="btn" data-copiar="'+f.id+'">Copiar enlace</button>'
+    + '</div>'
+    + (f.tipo !== 'siempre' ? '<p class="aviso">«Prevista» quiere decir que la fecha sale de la regla de cada año y aún no está anunciada. Antes de reservar, confírmala en la web o las redes oficiales.</p>' : ''));
+  try{ history.replaceState(null,'', location.pathname + location.search + '#f-' + f.id); }catch(_){}
+}
+function bloqueViaje(f){
+  const ap = f.tipo === 'siempre' ? null : E.proxima(f, D.ediciones[f.id]);
+  const v = E.enlacesViaje(f, L, ap); if (!v) return '';
+  const titulo = v.fechas ? 'Duerme allí esos días' : 'Tu escapada a ' + v.sitio;
+  return '<div class="viaje"><h3>'+esc(titulo)+'</h3><div class="bts">'
+    + '<a class="btn pri" href="'+esc(v.dormir)+'" target="_blank" rel="noopener sponsored">Alojamiento en '+esc(v.sitio)+(v.fechas ? ' · '+esc(v.fechas) : '')+'</a>'
+    + (v.hacer ? '<a class="btn" href="'+esc(v.hacer)+'" target="_blank" rel="noopener sponsored">Qué hacer en '+esc(v.destino)+'</a>' : '')
+    + '</div>'
+    + (v.fechas ? '<small>Fechas puestas con la '+(ap && ap.estado === 'confirmada' ? 'fecha confirmada' : 'fecha prevista')+'; cámbialas allí si hace falta.</small>' : '')
+    + (v.afiliado ? '<small>Si reservas desde aquí, la web se lleva una pequeña comisión y a ti no te cuesta más.</small>' : '')
+    + '</div>';
+}
+function abrirListado(titulo, items){
+  abrirCapa('<div class="hv-top"><span class="tipo">'+items.length+(items.length===1?' cosa':' cosas')+'</span><button type="button" class="cerrar" data-cerrar="1" aria-label="Cerrar">×</button></div><h2 id="hvTitulo">'+esc(titulo)+'</h2>'
+    + (items.length ? '<div style="margin-top:14px">'+lista(items.map(x => tarjeta(x.f, x.ap, x.ap.aprox?'puede':'seguro')))+'</div>' : '<p style="margin-top:12px;color:var(--muted)">No hay nada apuntado este día.</p>'));
+}
+function abrirDesdeHash(){ const m = location.hash.match(/^#f-([0-9a-f-]{36})$/); if (m) abrirFicha(m[1]); }
+window.addEventListener('hashchange', abrirDesdeHash);
+$('capa').addEventListener('click', e => { if (e.target === $('capa')) cerrarCapa(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('capa').hidden) cerrarCapa(); });
+
+/* ---------- clics generales ---------- */
+document.addEventListener('click', async e => {
+  const t = e.target;
+  const tab = t.closest('.tab'); if (tab){ if (tab.dataset.v === 'calendario' && st.vista !== 'calendario') st.anioCal = anioPorDefecto(); st.vista = tab.dataset.v; render(); return; }
+  const fi = t.closest('.ficha, .bar:not(.mas)'); if (fi && fi.dataset.id){ abrirFicha(fi.dataset.id); return; }
+  if (t.closest('[data-cerrar]')){ cerrarCapa(); return; }
+  const lg = t.closest('[data-lugar]'); if (lg){ e.preventDefault(); cerrarCapa(); st.lugar = lg.dataset.lugar; st.vista = 'buscar'; sincronizarCampos(); render(); window.scrollTo({top:0,behavior:'smooth'}); return; }
+  const or = t.closest('[data-o]'); if (or){ st.orden = or.dataset.o; render(); return; }
+  const an = t.closest('[data-anio]'); if (an){ st.anioCal += +an.dataset.anio; render(); return; }
+  const qu = t.closest('[data-quitar]'); if (qu){ if (qu.dataset.quitar === 'lugar') st.lugar = null; else { st.temas.clear(); st.sellos.clear(); pintarFiltros(); } sincronizarCampos(); render(); return; }
+  const cp = t.closest('[data-copiar]'); if (cp){
+    const url = location.origin + location.pathname + '#f-' + cp.dataset.copiar;
+    try{ await navigator.clipboard.writeText(url); cp.textContent = 'Enlace copiado'; }catch(_){ cp.textContent = url; }
+    return;
+  }
+  const sem = t.closest('[data-semana]'); if (sem){
+    const lun = +sem.dataset.semana;
+    const items = [];
+    D.fichas.filter(pasa).forEach(f => { if (f.tipo !== 'siempre') aparicionesEn(f, lun, lun + 6).forEach(ap => { if (!ap.aprox && f.tipo !== 'temporada') items.push({f, ap}); }); });
+    items.sort((p,q) => p.ap.a - q.ap.a || p.f.nombre.localeCompare(q.f.nombre,'es'));
+    abrirListado('Semana del ' + E.textoRango(lun, lun + 6, false), items); return;
+  }
+  const dia = t.closest('[data-dia]'); if (dia){
+    const d = +dia.dataset.dia; const items = [];
+    D.fichas.filter(pasa).forEach(f => { if (f.tipo !== 'siempre') aparicionesEn(f, d, d).forEach(ap => items.push({f, ap})); });
+    items.sort((p,q) => (p.ap.aprox - q.ap.aprox) || p.f.nombre.localeCompare(q.f.nombre,'es'));
+    const X = desdeDn(d); abrirListado(cap(E.DIAS[X.w]) + ' ' + X.d + ' de ' + MESES[X.m-1], items); return;
+  }
+});
+
+cargar();
+})();
+</script>
+</body>
+</html>
