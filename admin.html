@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Admin · La Escapada Local</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23172033'/%3E%3Cpath d='M9 22l7-13 7 13' fill='none' stroke='%23FFC53D' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&amp;family=Figtree:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#F1F2EE; --panel:#FFFFFF; --panel-2:#F6F7F4; --ink:#172033; --muted:#566074; --line:#D8DCE2; --line-2:#AEB6C3;
+  --accent:#2647D6; --accent-ink:#FFFFFF; --accent-soft:#E4E9FF; --sol:#FFC53D;
+  --ok:#12794A; --ok-soft:#DDF3E7; --warn:#835400; --warn-soft:#FFF0CC; --mal:#A8323F; --mal-soft:#FBE3E6;
+  --f-display:'Big Shoulders Display','Arial Narrow',sans-serif;
+  --f-body:'Figtree',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --f-mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0D1220; --panel:#151C2D; --panel-2:#1B2338; --ink:#E7EBF4; --muted:#9BA6BB; --line:#29334C; --line-2:#435071;
+    --accent:#8299FF; --accent-ink:#0D1220; --accent-soft:#1E2850; --sol:#FFC53D;
+    --ok:#5BD597; --ok-soft:#163A29; --warn:#F2B95A; --warn-soft:#3A2D12; --mal:#F0808C; --mal-soft:#3A1A20; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0D1220; --panel:#151C2D; --panel-2:#1B2338; --ink:#E7EBF4; --muted:#9BA6BB; --line:#29334C; --line-2:#435071;
+  --accent:#8299FF; --accent-ink:#0D1220; --accent-soft:#1E2850; --sol:#FFC53D;
+  --ok:#5BD597; --ok-soft:#163A29; --warn:#F2B95A; --warn-soft:#3A2D12; --mal:#F0808C; --mal-soft:#3A1A20; color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;padding-inline:16px;padding-block:calc(env(safe-area-inset-top,0px) + 16px) calc(env(safe-area-inset-bottom,0px) + 40px)}
+.wrap{max-width:1100px;margin-inline:auto}
+h1,h2,h3,p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--accent)}
+:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px}
+.top{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.top h1{font-family:var(--f-display);font-weight:900;font-size:34px;line-height:1;text-transform:uppercase}
+.top h1 span{color:var(--accent)}
+.top .yo{font-size:13px;color:var(--muted);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tabs{display:flex;gap:4px;margin-top:14px;flex-wrap:wrap}
+.ambito{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;padding:8px;border-radius:12px;background:var(--panel);border:1.5px solid var(--line)}
+.ambito .seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:10px;overflow:hidden}
+.ambito .seg button{border:0;background:transparent;padding:7px 14px;font-weight:700;cursor:pointer;min-height:38px}
+.ambito .seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.ambito small{color:var(--muted);flex:1;min-width:200px}
+.tab{border:1.5px solid var(--line-2);background:var(--panel);border-radius:10px;padding:7px 14px;font-weight:700;cursor:pointer;min-height:40px}
+.tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.tab .n{font-family:var(--f-mono);font-weight:500;font-size:12px;margin-left:6px;opacity:.8}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1.5px solid var(--ink);background:var(--panel);color:var(--ink);border-radius:10px;padding:6px 13px;font-weight:700;cursor:pointer;min-height:38px;text-decoration:none;white-space:nowrap}
+.btn:hover{background:var(--panel-2)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.ok{background:var(--ok);border-color:var(--ok);color:var(--panel)}
+.btn.mal{border-color:var(--mal);color:var(--mal)}
+.btn.peq{min-height:32px;padding:3px 10px;font-size:13px;border-width:1px;border-color:var(--line-2)}
+.btn[disabled]{opacity:.5;cursor:default}
+.barra{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:end;margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
+.fld{display:grid;gap:3px;min-width:0}
+.fld>span{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.in{width:100%;min-height:38px;padding:6px 9px;background:var(--panel);border:1px solid var(--line-2);border-radius:8px;font-size:15px}
+textarea.in{min-height:70px;resize:vertical}
+.lote{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-size:14px}
+.lote .msg{color:var(--muted);font-family:var(--f-mono);font-size:13px}
+.lista{display:grid;gap:8px;margin-top:12px}
+.cand{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 12px;background:var(--panel);border:1.5px solid var(--line-2);border-radius:12px;padding:12px 14px}
+.cand.aprobado{border-color:var(--ok)}
+.cand.descartado{opacity:.6}
+.cand input[type=checkbox]{width:20px;height:20px;margin-top:3px;accent-color:var(--accent)}
+.cand h3{font-size:16px;line-height:1.25;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.cand .lg{color:var(--muted);font-size:14px}
+.cand .cu{font-family:var(--f-mono);font-size:12.5px;color:var(--accent)}
+.cand .nota{font-size:13.5px;background:var(--warn-soft);color:var(--warn);border-radius:6px;padding:3px 8px;margin-top:4px;display:inline-block}
+.cand .res{font-size:14px;margin-top:3px}
+.cand .meta{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;align-items:center}
+.cand .acc{display:flex;flex-direction:column;gap:6px;align-items:stretch}
+@media (max-width:640px){.cand{grid-template-columns:auto minmax(0,1fr)}.cand .acc{grid-column:2;flex-direction:row;flex-wrap:wrap}}
+.tag{font-size:12px;padding:1px 8px;border-radius:6px;background:var(--panel-2);border:1px solid var(--line);color:var(--muted)}
+.tag.sello{border-style:dashed;color:var(--ink);font-weight:700;text-transform:uppercase;font-size:11px}
+.tag.tipo{background:var(--accent-soft);color:var(--accent);border-color:transparent;font-weight:700}
+.conf{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.conf b{color:var(--ink);letter-spacing:1px}
+.estado{font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px}
+.estado.pendiente{background:var(--warn-soft);color:var(--warn)}
+.estado.aprobado,.estado.publicada{background:var(--ok-soft);color:var(--ok)}
+.estado.descartado,.estado.borrador{background:var(--panel-2);color:var(--muted)}
+.fila{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;background:var(--panel);border:1.5px solid var(--line-2);border-radius:12px;padding:10px 14px;cursor:pointer;text-align:left;width:100%}
+.fila:hover{border-color:var(--ink)}
+.fila b{font-size:15.5px}
+.fila small{display:block;color:var(--muted);font-size:13px}
+.vacio{margin-top:16px;padding:18px;border:1.5px dashed var(--line-2);border-radius:12px;color:var(--muted)}
+.entrar{max-width:380px;margin:12vh auto 0;background:var(--panel);border:1.5px solid var(--ink);border-radius:16px;padding:22px;display:grid;gap:12px}
+.entrar h1{font-family:var(--f-display);font-weight:900;font-size:36px;line-height:1;text-transform:uppercase}
+.err{color:var(--mal);font-weight:600}
+.aviso{background:var(--panel);border:1.5px solid var(--sol);border-radius:12px;padding:16px;margin-top:16px;display:grid;gap:8px}
+.aviso code{font-family:var(--f-mono);font-size:13px;background:var(--panel-2);padding:8px;border-radius:6px;display:block;overflow-x:auto;white-space:pre}
+/* ventana */
+.capa{position:fixed;inset:0;z-index:50;background:rgba(8,12,24,.6);display:flex;align-items:flex-end;justify-content:center}
+.hoja{background:var(--panel);width:100%;max-width:760px;max-height:94vh;overflow-y:auto;border-radius:16px 16px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));border:1.5px solid var(--ink)}
+@media (min-width:800px){.capa{align-items:center;padding:20px}.hoja{border-radius:16px}}
+.hoja h2{font-family:var(--f-display);font-weight:900;font-size:30px;line-height:1;text-transform:uppercase;margin-bottom:12px}
+fieldset{border:1px solid var(--line);border-radius:10px;padding:10px 12px 12px;margin:0 0 12px;min-width:0}
+legend{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:0 6px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px}
+.g1{display:grid;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips label{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line-2);border-radius:999px;padding:3px 10px;font-size:13.5px;cursor:pointer}
+.chips label:has(input:checked){background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips input{accent-color:var(--accent);margin:0}
+.prev{font-family:var(--f-mono);font-size:13px;color:var(--accent);margin-top:8px;display:grid;gap:2px}
+.prev .x{color:var(--mal)}
+.pie{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-top:6px;position:sticky;bottom:calc(-18px - env(safe-area-inset-bottom,0px));background:var(--panel);padding:10px 0;border-top:1px solid var(--line)}
+.pie .d{display:flex;gap:8px;flex-wrap:wrap}
+.eds{display:grid;gap:8px}
+.ed{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;border:1px solid var(--line);border-radius:10px;padding:10px}
+.ed .a{font-family:var(--f-display);font-weight:900;font-size:26px;line-height:1}
+.ed .calc{font-size:13px;color:var(--muted)}
+.ed .ctrl{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:8px;align-items:end}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:10px;font-weight:600;z-index:80;max-width:calc(100% - 32px)}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"><p style="color:var(--muted);font-family:var(--f-mono)">Cargando…</p></div>
+<div class="capa" id="capa" hidden><div class="hoja" id="hoja" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="comun.js"></script>
+<script>
+(function(){
+'use strict';
+const E = window.Escapada;
+const { sb, esc, nrm, cap, desdeDn, hoyDn, dnAIso, isoADn, MESES, M3, DIAS } = E;
+const $ = id => document.getElementById(id);
+const st = { ambito:(()=>{ try{ return localStorage.getItem('escapada:ambito') || 'es'; }catch(_){ return 'es'; } })(), vista:'candidatos', lote:'', estado:'pendiente', q:'', conf:'', sel:new Set(), qf:'', ocupado:false };
+let D = { candidatos:[], fichas:[], lugares:[], ediciones:{}, sellos:[] };
+let L = null;
+let toastT = null;
+function toast(msg){ const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 3200); }
+
+/* ---------------- acceso ---------------- */
+function pantallaEntrar(error){
+  $('app').innerHTML = '<form class="entrar" id="fEntrar"><h1>Admin</h1><p style="color:var(--muted)">La Escapada Local</p>'
+    + '<label class="fld"><span>Correo</span><input class="in" id="eMail" type="email" autocomplete="username" required></label>'
+    + '<label class="fld"><span>Contraseña</span><input class="in" id="eClave" type="password" autocomplete="current-password" required></label>'
+    + '<p class="err" id="eErr"'+(error?'':' hidden')+'>'+esc(error||'')+'</p>'
+    + '<button class="btn pri" type="submit">Entrar</button>'
+    + '<p style="font-size:13px;color:var(--muted)">El usuario se crea en Supabase → Authentication → Users → Add user.</p></form>';
+  $('fEntrar').addEventListener('submit', async e => {
+    e.preventDefault();
+    try{ await sb.entrar($('eMail').value.trim(), $('eClave').value); arrancar(); }
+    catch(err){ $('eErr').textContent = err.message; $('eErr').hidden = false; }
+  });
+}
+async function arrancar(){
+  const s = sb.sesion();
+  if (!s) return pantallaEntrar();
+  try{
+    const yo = await sb.leer('admins','select=email');
+    if (!yo || !yo.length){
+      const email = (s.user && s.user.email) || 'tu correo';
+      $('app').innerHTML = '<div class="aviso"><b>Este usuario todavía no tiene permiso de administración.</b>'
+        + '<p>En Supabase, abre <b>SQL Editor</b> y ejecuta esta línea una sola vez:</p>'
+        + '<code>insert into public.admins (email) values (\''+esc(email.replace(/'/g,"''"))+'\');</code>'
+        + '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" id="reint">Ya lo he hecho</button><button class="btn" id="salir1">Salir</button></div></div>';
+      $('reint').onclick = arrancar; $('salir1').onclick = () => { sb.salir(); pantallaEntrar(); };
+      return;
+    }
+    await cargarTodo();
+    pintarMarco();
+    render();
+  }catch(err){
+    if (err.estado === 401){ sb.salir(); return pantallaEntrar('La sesión ha caducado. Vuelve a entrar.'); }
+    $('app').innerHTML = '<div class="aviso"><b>No se ha podido cargar.</b><p>'+esc(err.message)+'</p><button class="btn" onclick="location.reload()">Reintentar</button></div>';
+  }
+}
+async function cargarTodo(){
+  const [cand, fichas, lugares, eds, sellos] = await Promise.all([
+    sb.leerTodo('candidatos','select=*&order=creado_en.asc,nombre.asc'),
+    sb.leerTodo('fichas','select=*&order=nombre'),
+    sb.leerTodo('lugares','select=id,nombre,nivel,padre_id,en_espana'),
+    sb.leerTodo('ediciones','select=*'),
+    sb.leer('sellos','select=*&order=orden')
+  ]);
+  D.candidatos = cand; D.fichas = fichas; D.lugares = lugares; D.sellos = sellos || [];
+  D.ediciones = {}; eds.forEach(e => (D.ediciones[e.ficha_id] = D.ediciones[e.ficha_id] || []).push(e));
+  L = E.indiceLugares(lugares);
+}
+
+/* ---------------- marco ---------------- */
+function pintarMarco(){
+  const s = sb.sesion();
+  $('app').innerHTML = '<header class="top"><h1>La Escapada <span>Local</span> · admin</h1><div class="yo"><span>'+esc((s && s.user && s.user.email) || '')+'</span><a class="btn peq" href="index.html" target="_blank" rel="noopener">Ver web</a><button class="btn peq" id="salir">Salir</button></div></header>'
+    + '<div class="ambito"><span class="seg" role="group" aria-label="Ámbito"><button type="button" data-amb="es">España</button><button type="button" data-amb="intl">Internacional</button></span><small id="ambTxt"></small><a class="btn peq" id="verIntl" href="index.html?internacional=1" target="_blank" rel="noopener">Ver mi internacional</a></div>'
+    + '<nav class="tabs" role="tablist"><button class="tab" data-v="candidatos" role="tab">Candidatos<span class="n" id="nCand"></span></button><button class="tab" data-v="fichas" role="tab">Fichas<span class="n" id="nFich"></span></button></nav>'
+    + '<div id="vista"></div>';
+  $('salir').onclick = () => { sb.salir(); pantallaEntrar(); };
+}
+// España = web pública. Internacional = solo para ti (la base de datos no lo enseña fuera del panel).
+const INTL = () => st.ambito === 'intl';
+const candEsp = c => !c.pais || nrm(c.pais) === 'espana';
+const fichaEsp = f => { const c = L.cadena(f.lugar_id); const r = c[c.length - 1]; const l = L.porId.get(f.lugar_id); return l && typeof l.en_espana === 'boolean' ? l.en_espana : !!r && nrm(r.nombre) === 'espana'; };
+const candAmb = () => D.candidatos.filter(c => candEsp(c) === !INTL());
+const fichasAmb = () => D.fichas.filter(f => fichaEsp(f) === !INTL());
+function render(){
+  document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', String(t.dataset.v === st.vista)));
+  document.querySelectorAll('[data-amb]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.amb === st.ambito)));
+  $('ambTxt').textContent = INTL() ? 'Solo lo ves tú: lo de otros países no sale en la web pública.' : 'Lo que apruebes aquí se publica en la web.';
+  $('verIntl').hidden = !INTL();
+  $('nCand').textContent = candAmb().filter(c => c.estado === 'pendiente').length + ' pendientes';
+  $('nFich').textContent = fichasAmb().length;
+  $('vista').innerHTML = st.vista === 'fichas' ? vistaFichas() : vistaCandidatos();
+}
+
+/* ---------------- candidatos ---------------- */
+const lugarCand = c => [c.municipio, c.provincia, c.region, c.pais].filter(Boolean).filter((v,i,a) => a.indexOf(v) === i).join(' · ') || 'Sin lugar';
+const confTxt = n => '<span class="conf"><b>'+'●'.repeat(n)+'○'.repeat(3-n)+'</b> '+(['','baja','media','alta'][n])+'</span>';
+function proxima(regla){
+  const H = desdeDn(hoyDn()).y;
+  for (const y of [H, H + 1]){
+    const s = E.aplicarRegla(regla, y);
+    if (s && s.b >= hoyDn()) return y + ': ' + (s.aprox ? E.textoAprox({ a:s.a, b:s.b }, regla) : E.textoRango(s.a, s.b, true));
+  }
+  return '';
+}
+function filtrados(){
+  const q = nrm(st.q);
+  return candAmb().filter(c =>
+    (!st.lote || c.lote === st.lote) && (!st.estado || c.estado === st.estado) && (!st.conf || c.confianza === +st.conf)
+    && (!q || nrm([c.nombre, c.municipio, c.provincia, c.region, c.pais, c.nota, c.resumen].join(' ')).includes(q)));
+}
+function vistaCandidatos(){
+  const lotes = [...new Set(candAmb().map(c => c.lote))];
+  const lst = filtrados();
+  [...st.sel].forEach(id => { if (!lst.some(c => c.id === id && c.estado === 'pendiente')) st.sel.delete(id); });
+  const nombresS = Object.fromEntries(D.sellos.map(s => [s.codigo, s.corto]));
+  let h = '<div class="barra">'
+    + '<label class="fld"><span>Lote</span><select class="in" id="fLote"><option value="">Todos</option>'+lotes.map(l => '<option'+(l===st.lote?' selected':'')+'>'+esc(l)+'</option>').join('')+'</select></label>'
+    + '<label class="fld"><span>Estado</span><select class="in" id="fEstado">'+[['pendiente','Pendientes'],['aprobado','Aprobados'],['descartado','Descartados'],['','Todos']].map(([v,t]) => '<option value="'+v+'"'+(v===st.estado?' selected':'')+'>'+t+'</option>').join('')+'</select></label>'
+    + '<label class="fld"><span>Confianza</span><select class="in" id="fConf">'+[['','Todas'],['3','Alta'],['2','Media'],['1','Baja']].map(([v,t]) => '<option value="'+v+'"'+(v===st.conf?' selected':'')+'>'+t+'</option>').join('')+'</select></label>'
+    + '<label class="fld" style="flex:1;min-width:180px"><span>Buscar</span><input class="in" id="fQ" value="'+esc(st.q)+'" placeholder="Nombre, lugar, nota…"></label>'
+    + '</div>';
+  const pend = lst.filter(c => c.estado === 'pendiente');
+  h += '<div class="lote"><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="selTodo"'+(pend.length && pend.every(c => st.sel.has(c.id))?' checked':'')+'> Seleccionar los '+pend.length+' pendientes de la lista</label>'
+    + '<button class="btn ok peq" id="aprSel"'+(st.sel.size&&!st.ocupado?'':' disabled')+'>Aprobar seleccionados ('+st.sel.size+')</button>'
+    + '<button class="btn mal peq" id="desSel"'+(st.sel.size&&!st.ocupado?'':' disabled')+'>Descartar</button>'
+    + '<span class="msg" id="msgLote"></span></div>';
+  if (!lst.length) return h + '<div class="vacio">No hay candidatos con estos filtros.</div>';
+  h += '<div class="lista">' + lst.map(c => {
+    const pr = proxima(c.regla);
+    return '<article class="cand '+c.estado+'">'
+      + (c.estado === 'pendiente' ? '<input type="checkbox" data-sel="'+c.id+'"'+(st.sel.has(c.id)?' checked':'')+' aria-label="Seleccionar">' : '<span></span>')
+      + '<div style="min-width:0"><h3>'+esc(c.nombre)+' <span class="tag tipo">'+esc({sucede:'sucede',temporada:'temporada',siempre:'siempre'}[c.tipo])+'</span> <span class="estado '+c.estado+'">'+c.estado+'</span></h3>'
+      + '<div class="lg">'+esc(lugarCand(c))+'</div>'
+      + '<div class="cu">'+esc(c.regla_texto || E.reglaEnPalabras(c.regla))+(pr ? ' → '+esc(pr) : '')+'</div>'
+      + (c.resumen ? '<div class="res">'+esc(c.resumen)+'</div>' : '')
+      + (c.nota ? '<div class="nota">'+esc(c.nota)+'</div>' : '')
+      + '<div class="meta">'+confTxt(c.confianza)+(c.sellos||[]).map(s => '<span class="tag sello">'+esc(nombresS[s]||s)+'</span>').join('')+(c.temas||[]).map(t => '<span class="tag">'+esc(t)+'</span>').join('')
+      + (E.urlSegura(c.fuente) ? '<a class="tag" href="'+esc(c.fuente)+'" target="_blank" rel="noopener">fuente</a>' : (c.fuente ? '<span class="tag">'+esc(c.fuente)+'</span>' : '')) + '</div></div>'
+      + '<div class="acc">'
+      + (c.estado === 'pendiente' ? '<button class="btn ok peq" data-apr="'+c.id+'">Aprobar</button><button class="btn peq" data-edc="'+c.id+'">Editar</button><button class="btn mal peq" data-des="'+c.id+'">Descartar</button>'
+        : c.estado === 'aprobado' ? (c.ficha_id ? '<button class="btn peq" data-edf="'+c.ficha_id+'">Ver ficha</button>' : '')
+        : '<button class="btn peq" data-rec="'+c.id+'">Recuperar</button>')
+      + '</div></article>';
+  }).join('') + '</div>';
+  return h;
+}
+async function aprobar(ids){
+  st.ocupado = true; let hechos = 0, fallos = 0;
+  for (const id of ids){
+    try{ const fid = await sb.rpc('aprobar_candidato', { p_id: id }); const c = D.candidatos.find(x => x.id === id); if (c){ c.estado = 'aprobado'; c.ficha_id = fid; } hechos++; }
+    catch(err){ fallos++; console.warn(err); }
+    const m = $('msgLote'); if (m) m.textContent = 'Aprobando… ' + (hechos + fallos) + ' de ' + ids.length;
+  }
+  st.ocupado = false; st.sel.clear();
+  await recargarFichas();
+  render();
+  toast(hechos + (hechos === 1 ? ' aprobado' : ' aprobados') + (fallos ? ' · ' + fallos + ' con error' : '') + (INTL() ? '. Guardados en tu lista internacional.' : '. Ya están publicados.'));
+}
+async function marcar(ids, estado){
+  st.ocupado = true;
+  try{
+    for (let i = 0; i < ids.length; i += 100){
+      const tanda = ids.slice(i, i + 100);
+      await sb.actualizar('candidatos', 'id=in.(' + tanda.join(',') + ')', { estado });
+    }
+    D.candidatos.forEach(c => { if (ids.includes(c.id)) c.estado = estado; });
+    toast(ids.length + (estado === 'descartado' ? ' descartados' : ' recuperados'));
+  }catch(err){ toast('No se ha podido guardar: ' + err.message); }
+  st.ocupado = false; st.sel.clear(); render();
+}
+async function recargarFichas(){
+  const [fichas, lugares] = await Promise.all([sb.leerTodo('fichas','select=*&order=nombre'), sb.leerTodo('lugares','select=id,nombre,nivel,padre_id,en_espana')]);
+  D.fichas = fichas; D.lugares = lugares; L = E.indiceLugares(lugares);
+}
+
+/* ---------------- fichas ---------------- */
+function vistaFichas(){
+  const q = nrm(st.qf);
+  const lst = fichasAmb().filter(f => !q || nrm(f.nombre + ' ' + L.etiqueta(f.lugar_id,{conPais:true})).includes(q));
+  let h = '<div class="barra"><label class="fld" style="flex:1;min-width:200px"><span>Buscar</span><input class="in" id="fQf" value="'+esc(st.qf)+'" placeholder="Nombre o lugar"></label><button class="btn" id="geoBtn" title="Busca en OpenStreetMap el punto de los pueblos que aún no lo tienen">Completar ubicaciones</button><button class="btn pri" id="nueva">+ Nueva ficha</button></div>';
+  if (!lst.length) return h + '<div class="vacio">'+(fichasAmb().length ? 'No hay fichas con esa búsqueda.' : INTL() ? 'Todavía no has apuntado nada fuera de España. Pulsa «+ Nueva ficha» y escribe el país.' : 'Todavía no hay fichas. Aprueba candidatos o crea una nueva.')+'</div>';
+  const H = desdeDn(hoyDn()).y;
+  h += '<div class="lista">' + lst.map(f => {
+    const eds = D.ediciones[f.id] || [];
+    const conf = eds.filter(e => e.estado === 'confirmada').map(e => e.anio).sort();
+    return '<button class="fila" data-edf="'+f.id+'"><span><b>'+esc(f.nombre)+'</b><small>'+esc(L.etiqueta(f.lugar_id,{conPais:true}))+' · '+esc(f.tipo)+' · '+esc(f.cuando_texto || E.reglaEnPalabras(f.regla))+'</small></span>'
+      + '<span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">'+(conf.length ? '<span class="estado aprobado">confirmada '+conf.join(', ')+'</span>' : '')+'<span class="estado '+f.estado+'">'+f.estado+'</span></span></button>';
+  }).join('') + '</div>';
+  return h;
+}
+
+/* ---------------- editor de regla ---------------- */
+const PRESETS_PASCUA = [['-7|8','Semana Santa (Ramos a Pascua)'],['-7|1','Domingo de Ramos'],['-4|1','Miércoles Santo'],['-3|1','Jueves Santo'],['-2|1','Viernes Santo'],['-52|7','Semana de Carnaval'],['-46|1','Miércoles de Ceniza'],['2|1','Martes después de Pascua'],['6|1','Sábado después de Pascua'],['49|1','Pentecostés'],['60|1','Corpus (jueves)'],['63|1','Corpus (domingo)']];
+function editorRegla(r){
+  r = r || {};
+  const t = r.t || '';
+  const mesOpts = sel => MESES.map((m,i) => '<option value="'+(i+1)+'"'+(+sel===i+1?' selected':'')+'>'+cap(m)+'</option>').join('');
+  const dowOpts = sel => DIAS.map((d,i) => '<option value="'+i+'"'+(+sel===i?' selected':'')+'>'+d+'</option>').join('');
+  return '<fieldset><legend>Cuándo (regla de cada año)</legend><div class="g2">'
+    + '<label class="fld"><span>Tipo de fecha</span><select class="in" id="rT">'
+    + [['','Sin fecha (siempre está)'],['fija','Mismo día cada año'],['nth','Un día de la semana del mes (2º sábado…)'],['tras','Primer día X después de una fecha'],['pascua','Relativa a la Pascua'],['mes','Un mes (más o menos)'],['periodo','Varios meses']].map(([v,x]) => '<option value="'+v+'"'+(v===t?' selected':'')+'>'+x+'</option>').join('')
+    + '</select></label>'
+    + '<label class="fld" data-r="fija nth tras mes"><span>Mes</span><select class="in" id="rM">'+mesOpts(r.m||1)+'</select></label>'
+    + '<label class="fld" data-r="fija tras"><span>Día</span><input class="in" id="rD" type="number" min="1" max="31" value="'+(r.d||1)+'"></label>'
+    + '<label class="fld" data-r="nth"><span>Cuál</span><select class="in" id="rN">'+[[1,'Primer'],[2,'Segundo'],[3,'Tercer'],[4,'Cuarto'],[-1,'Último']].map(([v,x]) => '<option value="'+v+'"'+(+r.n===v?' selected':'')+'>'+x+'</option>').join('')+'</select></label>'
+    + '<label class="fld" data-r="nth tras"><span>Día de la semana</span><select class="in" id="rW">'+dowOpts(r.dow!=null?r.dow:6)+'</select></label>'
+    + '<label class="fld" data-r="pascua"><span>Atajo</span><select class="in" id="rPre"><option value="">Elegir…</option>'+PRESETS_PASCUA.map(([v,x]) => '<option value="'+v+'">'+x+'</option>').join('')+'</select></label>'
+    + '<label class="fld" data-r="pascua"><span>Días desde Pascua (−7 = Ramos)</span><input class="in" id="rO" type="number" value="'+(r.off!=null?r.off:-7)+'"></label>'
+    + '<label class="fld" data-r="fija nth tras pascua"><span>Duración (días)</span><input class="in" id="rDur" type="number" min="1" max="120" value="'+(r.dur||1)+'"></label>'
+    + '<label class="fld" data-r="mes"><span>Parte del mes</span><select class="in" id="rP">'+[['','Cualquier momento'],['principios','Principios'],['mediados','Mediados'],['finales','Finales']].map(([v,x]) => '<option value="'+v+'"'+((r.parte||'')===v?' selected':'')+'>'+x+'</option>').join('')+'</select></label>'
+    + '<label class="fld" data-r="periodo"><span>Desde</span><select class="in" id="rM1">'+mesOpts(r.m1||3)+'</select></label>'
+    + '<label class="fld" data-r="periodo"><span>Hasta</span><select class="in" id="rM2">'+mesOpts(r.m2||4)+'</select></label>'
+    + '<label class="fld" data-r="fija nth tras pascua" style="align-self:end"><span>&nbsp;</span><span style="display:flex;gap:6px;align-items:center;font-family:var(--f-body);font-size:14px;text-transform:none;letter-spacing:0;color:var(--ink)"><input type="checkbox" id="rAp"'+(r.aprox?' checked':'')+'> Es aproximada</span></label>'
+    + '</div><div class="prev" id="rPrev"></div></fieldset>';
+}
+function leerRegla(){
+  const t = $('rT').value; if (!t) return null;
+  const n = id => +$(id).value;
+  const r = { t };
+  if (t === 'fija'){ r.m = n('rM'); r.d = n('rD'); }
+  if (t === 'nth'){ r.m = n('rM'); r.dow = n('rW'); r.n = n('rN'); }
+  if (t === 'tras'){ r.m = n('rM'); r.d = n('rD'); r.dow = n('rW'); }
+  if (t === 'pascua'){ r.off = n('rO'); }
+  if (t === 'mes'){ r.m = n('rM'); r.parte = $('rP').value; }
+  if (t === 'periodo'){ r.m1 = n('rM1'); r.m2 = n('rM2'); }
+  if (['fija','nth','tras','pascua'].includes(t)){ const d = Math.max(1, n('rDur') || 1); if (d > 1) r.dur = d; if ($('rAp').checked) r.aprox = true; }
+  return r;
+}
+function syncRegla(){
+  const t = $('rT').value;
+  document.querySelectorAll('#hoja [data-r]').forEach(el => el.hidden = !el.dataset.r.split(' ').includes(t));
+  const r = leerRegla(); const H = desdeDn(hoyDn()).y;
+  $('rPrev').innerHTML = !r ? '<span>Sin fecha: aparecerá como «siempre está».</span>'
+    : '<span>'+esc(E.reglaEnPalabras(r))+'</span>' + [H, H+1, H+2].map(y => { const s = E.aplicarRegla(r, y); return '<span>'+y+': '+(s ? esc(s.aprox ? E.textoAprox(s, r) : E.textoRango(s.a, s.b, true)) : '<span class="x">regla incompleta</span>')+'</span>'; }).join('');
+}
+
+/* ---------------- formulario común ---------------- */
+const TEMAS_BASE = ['Carnaval','Deporte','Electrónica','Espiritualidad','Feria','Fiesta popular','Fuego','Gastronomía','Historia','Música','Naturaleza','Rareza','Recreación histórica','Religiosa','Toros y caballos','Tradición','Verbena de barrio'];
+function camposComunes(x, conLugar){
+  const temas = [...new Set([...TEMAS_BASE, ...D.fichas.flatMap(f => f.temas||[]), ...D.candidatos.flatMap(c => c.temas||[])])].sort((a,b) => a.localeCompare(b,'es'));
+  return '<div class="g1"><label class="fld"><span>Nombre</span><input class="in" id="xNombre" value="'+esc(x.nombre||'')+'" required></label>'
+    + '<div class="g2"><label class="fld"><span>Tipo</span><select class="in" id="xTipo">'+[['sucede','Sucede (con fecha)'],['temporada','De temporada'],['siempre','Siempre está']].map(([v,t]) => '<option value="'+v+'"'+(x.tipo===v?' selected':'')+'>'+t+'</option>').join('')+'</select></label></div>'
+    + '<label class="fld"><span>Resumen público (una o dos frases)</span><textarea class="in" id="xResumen">'+esc(x.resumen||'')+'</textarea></label></div>'
+    + (conLugar ? '<fieldset style="margin-top:12px"><legend>Dónde</legend><div class="g2">'
+      + '<label class="fld"><span>País</span><input class="in" id="xPais" value="'+esc(conLugar.pais != null ? conLugar.pais : 'España')+'" placeholder="España"></label>'
+      + '<label class="fld"><span>Comunidad o región</span><input class="in" id="xRegion" value="'+esc(conLugar.region||'')+'"></label>'
+      + '<label class="fld"><span>Provincia</span><input class="in" id="xProv" value="'+esc(conLugar.provincia||'')+'"></label>'
+      + '<label class="fld"><span>Municipio</span><input class="in" id="xMun" value="'+esc(conLugar.municipio||'')+'"></label>'
+      + '</div></fieldset>' : '')
+    + editorRegla(x.regla)
+    + '<fieldset><legend>Sellos oficiales</legend><div class="chips">'+D.sellos.map(s => '<label><input type="checkbox" name="xSello" value="'+esc(s.codigo)+'"'+((x.sellos||[]).includes(s.codigo)?' checked':'')+'> '+esc(s.corto)+'</label>').join('')+'</div></fieldset>'
+    + '<fieldset><legend>Temas</legend><div class="chips">'+temas.map(t => '<label><input type="checkbox" name="xTema" value="'+esc(t)+'"'+((x.temas||[]).includes(t)?' checked':'')+'> '+esc(t)+'</label>').join('')+'</div>'
+    + '<label class="fld" style="margin-top:8px"><span>Otro tema</span><input class="in" id="xTemaNuevo" placeholder="Escribe y se añade al guardar"></label></fieldset>';
+}
+function leerComunes(){
+  const temas = [...document.querySelectorAll('input[name="xTema"]:checked')].map(i => i.value);
+  const nuevo = $('xTemaNuevo').value.trim(); if (nuevo && !temas.includes(nuevo)) temas.push(cap(nuevo));
+  const tipo = $('xTipo').value;
+  let regla = leerRegla();
+  if (tipo === 'siempre') regla = null;
+  return { nombre: $('xNombre').value.trim(), tipo, resumen: $('xResumen').value.trim() || null, regla,
+    sellos: [...document.querySelectorAll('input[name="xSello"]:checked')].map(i => i.value), temas };
+}
+// Coordenadas pegadas a mano o desde un enlace de Google Maps. Vacío = sin punto propio.
+function leerCoords(v){
+  v = (v || '').trim();
+  if (!v) return { lat: null, lng: null };
+  const n = '(-?\\d{1,3}(?:\\.\\d+)?)';
+  const m = v.match(new RegExp('!3d' + n + '!4d' + n))
+    || v.match(new RegExp('[?&](?:q|query|ll|destination)=' + n + '(?:,|%2C)\\s*' + n, 'i'))
+    || v.match(new RegExp('@' + n + ',' + n))
+    || v.match(new RegExp('^' + n + '\\s*[,;]?\\s+' + n + '$'))
+    || v.match(new RegExp('^' + n + ',' + n + '$'));
+  if (!m) return null;
+  const lat = +m[1], lng = +m[2];
+  if (!(lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180)) return null;
+  return { lat, lng };
+}
+function abrir(html){ $('hoja').innerHTML = html; $('capa').hidden = false; $('hoja').scrollTop = 0; }
+function cerrar(){ $('capa').hidden = true; $('hoja').innerHTML = ''; }
+$('capa').addEventListener('click', e => { if (e.target === $('capa')) cerrar(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('capa').hidden) cerrar(); });
+
+/* ---------------- editar candidato ---------------- */
+function editarCandidato(id){
+  const c = D.candidatos.find(x => x.id === id); if (!c) return;
+  abrir('<form id="fCand"><h2>Revisar candidato</h2>'
+    + camposComunes(c, c)
+    + '<fieldset><legend>Para la ficha</legend><div class="g1"><label class="fld"><span>Cuándo, en palabras (se muestra en la web)</span><input class="in" id="xCuando" value="'+esc(c.regla_texto||'')+'"></label>'
+    + '<label class="fld"><span>Web oficial</span><input class="in" id="xEnlace" value="'+esc(c.enlace||'')+'" placeholder="https://"></label>'
+    + '<label class="fld"><span>Nota de revisión (solo la ves tú)</span><textarea class="in" id="xNota">'+esc(c.nota||'')+'</textarea></label></div></fieldset>'
+    + '<p class="err" id="xErr" hidden></p>'
+    + '<div class="pie"><button type="button" class="btn" data-cerrar="1">Cancelar</button><span class="d"><button type="submit" class="btn" value="guardar">Guardar</button><button type="submit" class="btn ok" value="aprobar">Guardar y aprobar</button></span></div></form>');
+  syncRegla();
+  $('fCand').addEventListener('submit', async e => {
+    e.preventDefault();
+    const accion = e.submitter && e.submitter.value;
+    const x = leerComunes();
+    if (!x.nombre){ $('xErr').textContent = 'Ponle un nombre.'; $('xErr').hidden = false; return; }
+    const enlace = $('xEnlace').value.trim();
+    const cambios = Object.assign(x, { pais: $('xPais').value.trim() || 'España', region: $('xRegion').value.trim() || null, provincia: $('xProv').value.trim() || null, municipio: $('xMun').value.trim() || null,
+      regla_texto: $('xCuando').value.trim() || (x.regla ? E.reglaEnPalabras(x.regla) : 'Siempre'), enlace: enlace ? (/^https?:\/\//i.test(enlace) ? enlace : 'https://' + enlace) : null, nota: $('xNota').value.trim() || null });
+    try{
+      const r = await sb.actualizar('candidatos', 'id=eq.' + id, cambios);
+      Object.assign(c, r && r[0] ? r[0] : cambios);
+      cerrar();
+      if (accion === 'aprobar') await aprobar([id]); else { render(); toast('Guardado'); }
+    }catch(err){ $('xErr').textContent = 'No se ha podido guardar: ' + err.message; $('xErr').hidden = false; }
+  });
+}
+
+/* ---------------- editar ficha ---------------- */
+function editarFicha(id){
+  const nueva = !id;
+  const f = nueva ? { tipo:'sucede', temas:[], sellos:[], regla:{ t:'fija', m:8, d:15 }, practico:{}, estado:'publicada' } : D.fichas.find(x => x.id === id);
+  if (!f) return;
+  const ch = nueva ? [] : L.cadena(f.lugar_id);
+  const de = n => (ch.find(l => l.nivel === n) || {}).nombre || '';
+  const lugarAct = { pais: de('pais') || (nueva && INTL() ? '' : 'España'), region: de('region'), provincia: de('provincia'), municipio: de('municipio') || de('barrio') || de('paraje') };
+  const pr = f.practico || {};
+  const H = desdeDn(hoyDn()).y;
+  const eds = nueva ? '' : '<fieldset><legend>Fechas de cada año</legend><p style="font-size:13px;color:var(--muted);margin-bottom:8px">Sin edición, la web calcula la fecha con la regla y la marca como «Prevista». Cuando se anuncie, confírmala aquí.</p><div class="eds">'
+    + [H, H + 1, H + 2].map(y => {
+      const ed = (D.ediciones[f.id] || []).find(e => e.anio === y);
+      const s = E.aplicarRegla(f.regla, y);
+      const calc = s ? (s.aprox ? E.textoAprox(s, f.regla) : E.textoRango(s.a, s.b, true)) : 'sin regla';
+      const ini = ed ? ed.inicio : (s ? dnAIso(s.a) : ''), fin = ed ? ed.fin : (s ? dnAIso(s.b) : '');
+      return '<div class="ed" data-anio="'+y+'"><span class="a">'+y+'</span><span><span class="calc">Según la regla: '+esc(calc)+'</span><br>'+(ed ? '<span class="estado '+(ed.estado==='confirmada'?'aprobado':'pendiente')+'">'+esc(ed.estado)+'</span>' : '<span class="estado borrador">prevista</span>')+'</span>'
+        + '<div class="ctrl"><label class="fld"><span>Inicio</span><input class="in" type="date" data-k="inicio" value="'+esc(ini)+'"></label><label class="fld"><span>Fin</span><input class="in" type="date" data-k="fin" value="'+esc(fin)+'"></label>'
+        + '<label class="fld"><span>Estado</span><select class="in" data-k="estado">'+[['confirmada','Confirmada'],['provisional','Provisional'],['cancelada','No se celebra']].map(([v,t]) => '<option value="'+v+'"'+((ed?ed.estado:'confirmada')===v?' selected':'')+'>'+t+'</option>').join('')+'</select></label>'
+        + '<label class="fld"><span>Nota (pública)</span><input class="in" data-k="nota" value="'+esc(ed && ed.nota || '')+'"></label>'
+        + '<span style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn ok peq" data-guardared="'+y+'">'+(ed?'Guardar':'Confirmar')+'</button>'+(ed?'<button type="button" class="btn peq" data-quitared="'+y+'">Volver a la regla</button>':'')+'</span></div></div>';
+    }).join('') + '</div></fieldset>';
+  abrir('<form id="fFicha"><h2>'+(nueva?'Nueva ficha':'Editar ficha')+'</h2>'
+    + camposComunes(f, lugarAct)
+    + '<fieldset><legend>Más datos</legend><div class="g1">'
+    + '<label class="fld"><span>Cuándo, en palabras</span><input class="in" id="xCuando" value="'+esc(f.cuando_texto||'')+'" placeholder="Se rellena con la regla si lo dejas vacío"></label>'
+    + '<label class="fld"><span>Dónde exactamente (calle, paraje…)</span><input class="in" id="xDonde" value="'+esc(f.donde||'')+'"></label>'
+    + '<label class="fld"><span>Punto exacto en el mapa (opcional)</span><input class="in" id="xCoords" value="'+esc(f.lat != null && f.lng != null ? (+f.lat).toFixed(6) + ', ' + (+f.lng).toFixed(6) : '')+'" placeholder="Pega las coordenadas o el enlace de Google Maps"><small style="color:var(--muted)">Vacío = el centro del pueblo. En Google Maps, mantén pulsado el sitio y copia las coordenadas.'+(f.lat != null ? ' <a href="https://www.google.com/maps/search/?api=1&query='+(+f.lat)+'%2C'+(+f.lng)+'" target="_blank" rel="noopener">Comprobar</a>' : '')+'</small></label>'
+    + '<label class="fld"><span>Descripción larga</span><textarea class="in" id="xDesc">'+esc(f.descripcion||'')+'</textarea></label>'
+    + '<div class="g2"><label class="fld"><span>Web oficial</span><input class="in" id="xEnlace" value="'+esc(f.enlace||'')+'" placeholder="https://"></label><label class="fld"><span>Instagram</span><input class="in" id="xIg" value="'+esc(f.instagram||'')+'" placeholder="https://instagram.com/…"></label></div>'
+    + '<label class="fld"><span>Fuente (para ti)</span><input class="in" id="xFuente" value="'+esc(f.fuente||'')+'"></label>'
+    + '</div></fieldset>'
+    + '<fieldset><legend>Práctico para viajar</legend><div class="g2">'
+    + '<label class="fld"><span>Entradas o inscripción</span><textarea class="in" id="pInsc">'+esc(pr.inscripcion||'')+'</textarea></label>'
+    + '<label class="fld"><span>Cortes y tráfico</span><textarea class="in" id="pCortes">'+esc(pr.cortes||'')+'</textarea></label>'
+    + '<label class="fld"><span>Alojamiento</span><textarea class="in" id="pAloj">'+esc(pr.alojamiento||'')+'</textarea></label>'
+    + '<label class="fld"><span>Consejo</span><textarea class="in" id="pCons">'+esc(pr.consejo||'')+'</textarea></label>'
+    + '</div></fieldset>'
+    + eds
+    + '<label class="fld" style="max-width:260px"><span>Visibilidad</span><select class="in" id="xEstado"><option value="publicada"'+(f.estado==='publicada'?' selected':'')+'>Publicada</option><option value="borrador"'+(f.estado==='borrador'?' selected':'')+'>Borrador (oculta)</option></select></label>'
+    + '<p class="err" id="xErr" hidden></p>'
+    + '<div class="pie"><span class="d">'+(nueva?'':'<button type="button" class="btn mal" id="borrar">Borrar ficha</button>')+'</span><span class="d"><button type="button" class="btn" data-cerrar="1">Cancelar</button><button type="submit" class="btn pri">Guardar</button></span></div></form>');
+  syncRegla();
+  const err = m => { $('xErr').textContent = m; $('xErr').hidden = false; $('xErr').scrollIntoView({ block:'nearest' }); };
+  $('fFicha').addEventListener('submit', async e => {
+    e.preventDefault();
+    const x = leerComunes();
+    if (!x.nombre) return err('Ponle un nombre.');
+    if (x.tipo !== 'siempre' && !x.regla) return err('Elige cuándo es, o cambia el tipo a «Siempre está».');
+    const nuevoLugar = { pais: $('xPais').value.trim() || 'España', region: $('xRegion').value.trim(), provincia: $('xProv').value.trim(), municipio: $('xMun').value.trim() };
+    const enl = v => { v = v.trim(); return v ? (/^https?:\/\//i.test(v) ? v : 'https://' + v) : null; };
+    const co = leerCoords($('xCoords').value);
+    if (!co) return err('No entiendo esas coordenadas. Pega algo como «40.4168, -3.7038» o un enlace de Google Maps.');
+    const datos = Object.assign(x, {
+      cuando_texto: $('xCuando').value.trim() || (x.regla ? E.reglaEnPalabras(x.regla) : null),
+      donde: $('xDonde').value.trim() || null, descripcion: $('xDesc').value.trim() || null,
+      enlace: enl($('xEnlace').value), instagram: enl($('xIg').value), fuente: $('xFuente').value.trim() || null,
+      practico: Object.fromEntries([['inscripcion','pInsc'],['cortes','pCortes'],['alojamiento','pAloj'],['consejo','pCons']].map(([k,i]) => [k, $(i).value.trim()]).filter(([,v]) => v)),
+      estado: $('xEstado').value, lat: co.lat, lng: co.lng
+    });
+    try{
+      const cambiaLugar = nueva || JSON.stringify(nuevoLugar) !== JSON.stringify(lugarAct);
+      if (cambiaLugar) datos.lugar_id = await sb.rpc('asegurar_lugar', { p_pais: nuevoLugar.pais, p_region: nuevoLugar.region || null, p_provincia: nuevoLugar.provincia || null, p_municipio: nuevoLugar.municipio || null });
+      if (nueva) await sb.insertar('fichas', datos); else await sb.actualizar('fichas', 'id=eq.' + id, datos);
+      await recargarFichas(); cerrar(); st.vista = 'fichas'; render(); toast(nueva ? 'Ficha creada' : 'Ficha guardada');
+    }catch(ex){ err('No se ha podido guardar: ' + ex.message); }
+  });
+  const b = $('borrar');
+  if (b) b.addEventListener('click', async () => {
+    if (!b.dataset.seguro){ b.dataset.seguro = '1'; b.textContent = '¿Seguro? Pulsa otra vez'; setTimeout(() => { if (b.isConnected){ delete b.dataset.seguro; b.textContent = 'Borrar ficha'; } }, 4000); return; }
+    try{
+      await sb.borrar('fichas', 'id=eq.' + id);
+      const c = D.candidatos.find(x => x.ficha_id === id); if (c){ c.ficha_id = null; c.estado = 'pendiente'; await sb.actualizar('candidatos','id=eq.'+c.id,{ estado:'pendiente', ficha_id:null }).catch(() => {}); }
+      await recargarFichas(); cerrar(); render(); toast('Ficha borrada');
+    }catch(ex){ err('No se ha podido borrar: ' + ex.message); }
+  });
+  $('hoja').addEventListener('click', async e => {
+    const g = e.target.closest('[data-guardared]'), q = e.target.closest('[data-quitared]');
+    if (!g && !q) return;
+    const y = +(g || q).dataset[g ? 'guardared' : 'quitared'];
+    const box = $('hoja').querySelector('.ed[data-anio="'+y+'"]');
+    try{
+      if (q){ await sb.borrar('ediciones', 'ficha_id=eq.' + id + '&anio=eq.' + y); D.ediciones[id] = (D.ediciones[id]||[]).filter(e2 => e2.anio !== y); toast('Vuelve a calcularse con la regla'); }
+      else {
+        const v = k => box.querySelector('[data-k="'+k+'"]').value;
+        if (!v('inicio')) return toast('Pon la fecha de inicio');
+        const fila = { ficha_id: id, anio: y, inicio: v('inicio'), fin: v('fin') && v('fin') >= v('inicio') ? v('fin') : v('inicio'), estado: v('estado'), nota: v('nota').trim() || null };
+        const r = await sb.insertar('ediciones', fila, 'on_conflict=ficha_id,anio');
+        D.ediciones[id] = (D.ediciones[id]||[]).filter(e2 => e2.anio !== y).concat(r && r[0] ? r[0] : fila);
+        toast(fila.estado === 'confirmada' ? 'Fechas de ' + y + ' confirmadas' : 'Guardado');
+      }
+      editarFicha(id);
+    }catch(ex){ toast('No se ha podido guardar: ' + ex.message); }
+  });
+}
+
+/* ---------------- eventos ---------------- */
+document.addEventListener('click', async e => {
+  const t = e.target;
+  const tab = t.closest('.tab'); if (tab){ st.vista = tab.dataset.v; render(); return; }
+  const amb = t.closest('[data-amb]'); if (amb){ st.ambito = amb.dataset.amb; st.lote = ''; st.sel.clear(); try{ localStorage.setItem('escapada:ambito', st.ambito); }catch(_){} render(); return; }
+  if (t.closest('[data-cerrar]')){ cerrar(); return; }
+  const a = t.closest('[data-apr]'); if (a){ aprobar([a.dataset.apr]); return; }
+  const d = t.closest('[data-des]'); if (d){ marcar([d.dataset.des], 'descartado'); return; }
+  const r = t.closest('[data-rec]'); if (r){ marcar([r.dataset.rec], 'pendiente'); return; }
+  const ec = t.closest('[data-edc]'); if (ec){ editarCandidato(ec.dataset.edc); return; }
+  const ef = t.closest('[data-edf]'); if (ef){ editarFicha(ef.dataset.edf); return; }
+  if (t.id === 'nueva'){ editarFicha(null); return; }
+  if (t.id === 'geoBtn'){
+    if (t.disabled) return;
+    t.disabled = true;
+    try{
+      let quedan = await sb.rpc('geo_quedan', {}), hechas = 0;
+      if (!quedan){ toast('Todo tiene ya su ubicación'); return; }
+      while (quedan > 0){
+        t.textContent = 'Buscando… quedan ' + quedan;
+        const k = await sb.rpc('geo_lote', { n: 25 });
+        hechas += k;
+        const antes = quedan; quedan = await sb.rpc('geo_quedan', {});
+        if (!k || quedan >= antes) break;  // lo que no se encuentra se queda para revisar a mano
+      }
+      await recargarFichas(); render();
+      toast(hechas + ' ubicaciones buscadas' + (quedan ? ' · ' + quedan + ' sin encontrar' : ''));
+    }catch(ex){ toast('No se han podido buscar: ' + ex.message); }
+    finally{ t.disabled = false; t.textContent = 'Completar ubicaciones'; }
+    return;
+  }
+  if (t.id === 'aprSel'){ aprobar([...st.sel]); return; }
+  if (t.id === 'desSel'){ marcar([...st.sel], 'descartado'); return; }
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.id === 'fLote'){ st.lote = t.value; render(); }
+  else if (t.id === 'fEstado'){ st.estado = t.value; render(); }
+  else if (t.id === 'fConf'){ st.conf = t.value; render(); }
+  else if (t.dataset.sel){ t.checked ? st.sel.add(t.dataset.sel) : st.sel.delete(t.dataset.sel); render(); }
+  else if (t.id === 'selTodo'){ filtrados().filter(c => c.estado === 'pendiente').forEach(c => t.checked ? st.sel.add(c.id) : st.sel.delete(c.id)); render(); }
+  else if (t.id === 'rPre' && t.value){ const [o, du] = t.value.split('|'); $('rO').value = o; $('rDur').value = du; syncRegla(); }
+  else if (t.closest && t.closest('#hoja fieldset') && t.id && t.id.startsWith('r')) syncRegla();
+});
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.id === 'fQ'){ st.q = t.value; const pos = t.selectionStart; render(); const n = $('fQ'); n.focus(); n.setSelectionRange(pos,pos); }
+  else if (t.id === 'fQf'){ st.qf = t.value; const pos = t.selectionStart; render(); const n = $('fQf'); n.focus(); n.setSelectionRange(pos,pos); }
+  else if (t.id && /^r(D|O|Dur)$/.test(t.id)) syncRegla();
+});
+
+arrancar();
+})();
+</script>
+</body>
+</html>
