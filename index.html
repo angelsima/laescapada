@@ -326,6 +326,7 @@ details.siempre .arbol-r{margin-top:0;padding-bottom:14px}
 .pin{background:none;border:0}
 #mapa .marker-cluster-small,#mapa .marker-cluster-medium,#mapa .marker-cluster-large{background:color-mix(in srgb,var(--ink) 22%,transparent)}
 #mapa .marker-cluster-small div,#mapa .marker-cluster-medium div,#mapa .marker-cluster-large div{background:var(--ink);color:var(--bg);font-weight:800;font-family:var(--f-mono)}
+#mapa.oscuro .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.95) contrast(.9) saturate(.6)}
 #mapa .leaflet-popup-content{margin:10px;min-width:220px}
 #mapa .leaflet-popup-content .ficha{width:100%;margin:0}
 #mapa .leaflet-popup-content-wrapper,#mapa .leaflet-popup-tip{background:var(--panel);color:var(--ink)}
@@ -778,10 +779,11 @@ async function pintarMapa(){
   if (!MAPA){
     $('mapa').innerHTML = '';
     MAPA = LL.map('mapa', { zoomSnap: 0.5, worldCopyJump: false }).fitBounds([[35.8,-9.6],[43.9,4.4]]);
-    const oscuro = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
-    LL.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/' + (oscuro ? 'dark_all' : 'voyager') + '/{z}/{x}/{y}{r}.png', {
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
-      subdomains: 'abcd', maxZoom: 19
+    // Fondo de OpenStreetMap: sin clave. En modo oscuro se oscurece con un filtro (ver CSS #mapa.oscuro)
+    if (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) $('mapa').classList.add('oscuro');
+    LL.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+      maxZoom: 19
     }).addTo(MAPA);
     CAPA = LL.markerClusterGroup({ showCoverageOnHover: false, maxClusterRadius: 44, spiderfyOnMaxZoom: true });
     MAPA.addLayer(CAPA);
